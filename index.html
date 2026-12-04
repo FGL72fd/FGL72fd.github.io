@@ -937,8 +937,8 @@ document.addEventListener("keydown",e=>{if(document.getElementById("lb").hidden)
 /* Meteoritos */
 const MCON=[
  {n:"condrulo-1.jpg",k:"METEOR-12 · 10×",es:"Cóndrulo de piroxeno radial: fibras en abanico que crecen desde un punto del borde.",en:"Radial pyroxene chondrule: fibres fanning out from a point on the rim."},
- {n:"condrulo-2.jpg",k:"M-3 · 32×",es:"Cóndrulo de olivino barrado, con varios dominios de barras, entre cóndrulos porfídicos.",en:"Barred olivine chondrule with several bar domains, among porphyritic chondrules."},
- {n:"condrulo-3.jpg",k:"M-3 · 32×",es:"Cóndrulo granular de olivino rodeado de cóndrulos y fragmentos más pequeños.",en:"Granular olivine chondrule surrounded by smaller chondrules and fragments."},
+ {n:"condrulo-2.jpg",k:"M-3 · 3,2×",es:"Cóndrulo de olivino barrado, con varios dominios de barras, entre cóndrulos porfídicos.",en:"Barred olivine chondrule with several bar domains, among porphyritic chondrules."},
+ {n:"condrulo-3.jpg",k:"M-3 · 3,2×",es:"Cóndrulo granular de olivino rodeado de cóndrulos y fragmentos más pequeños.",en:"Granular olivine chondrule surrounded by smaller chondrules and fragments."},
  {n:"condrulo-4.jpg",k:"M-3 · 10×",es:"Cóndrulo porfídico con grandes fenocristales de olivino y piroxeno.",en:"Porphyritic chondrule with large olivine and pyroxene phenocrysts."},
  {n:"condrulo-5.jpg",k:"METEOR-1 · 10×",es:"Cóndrulo de olivino barrado junto a un cóndrulo porfídico de olivino.",en:"Barred olivine chondrule next to a porphyritic olivine chondrule."}
 ];
@@ -988,13 +988,13 @@ function renderMeteo(){
   svg.setAttribute("aria-label",t[0]);
   ew.hidden=mcur!=="fe";
   document.getElementById("minfo").innerHTML=`<h3>${t[0]}</h3><p class="sub">${t[1]}</p><p>${t[2]}</p><dl>${t[3].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
-  document.getElementById("mgl").innerHTML=MCON.map((x,i)=>`<figure style="margin:0"><button data-mi="${i}" aria-label="${esc(x[lang])}"><img src="fotos/meteoritos/min/${x.n}" alt="" loading="lazy" width="320" height="212"></button><figcaption><b>${x.k}</b>${esc(x[lang])}</figcaption></figure>`).join("");
+  document.getElementById("mgl").innerHTML=MCON.map((x,i)=>`<figure style="margin:0"><button data-mi="${i}" aria-label="${esc(x[lang])}"><img src="fotos/meteoritos/min/${x.n}" alt="" loading="lazy" width="320" height="212"></button><figcaption><b>${lang==="en"?x.k.replace(",","."):x.k}</b>${esc(x[lang])}</figcaption></figure>`).join("");
 }
 document.getElementById("mimg").addEventListener("error",e=>{e.target.dataset.err=mcur;renderMeteo()});
 document.getElementById("mtabs").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mcur=b.dataset.m;renderMeteo()});
 document.getElementById("mtabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const B=[...document.querySelectorAll("#mtabs [data-m]")];let i=B.findIndex(b=>b.dataset.m===mcur);i=(i+(e.key==="ArrowRight"?1:-1)+B.length)%B.length;mcur=B[i].dataset.m;renderMeteo();B[i].focus()});
 document.getElementById("etch").addEventListener("input",e=>{if(mcur==="fe")document.getElementById("msvg").innerHTML=msvgFor("fe",+e.target.value)});
-document.getElementById("mgl").addEventListener("click",e=>{const b=e.target.closest("[data-mi]");if(!b)return;lbL=MCON.map(x=>({n:x.n,es:x.k+" — "+x.es,en:x.k+" — "+x.en}));lbP="fotos/meteoritos/";lbShow(+b.dataset.mi)});
+document.getElementById("mgl").addEventListener("click",e=>{const b=e.target.closest("[data-mi]");if(!b)return;lbL=MCON.map(x=>({n:x.n,es:x.k+" — "+x.es,en:x.k.replace(",",".")+" — "+x.en}));lbP="fotos/meteoritos/";lbShow(+b.dataset.mi)});
 
 function micro(){
   let s=20241989;const r=()=>(s=s*16807%2147483647)/2147483647;
