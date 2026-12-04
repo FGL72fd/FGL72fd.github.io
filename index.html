@@ -72,7 +72,7 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
 .portrait::after{content:"";position:absolute;inset:-10px 10px 10px -10px;border:2px solid var(--brass);border-radius:22px;z-index:-1}
 .portrait[hidden]{display:none}
 .frow{display:flex;gap:16px;align-items:center;margin-bottom:24px}
-.frow .facts{flex:1;margin-bottom:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.frow .facts{flex:1;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr))}
 .facts .mini{display:grid;place-items:center;padding:8px}
 .facts .mini[hidden]{display:none}
 .mini svg{width:min(104px,100%);aspect-ratio:1;height:auto;display:block}
@@ -113,7 +113,6 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
         <div><b>1984</b><span lang="es">Licenciado en Geología, UGR</span><span lang="en">BSc Geology, UGR</span></div>
         <div><b>FGA 1987</b><span lang="es">Gemological Association of Great Britain</span><span lang="en">Gemmological Association of Great Britain</span></div>
         <div><b>1989</b><span lang="es">Doctor en Geología, UGR</span><span lang="en">PhD in Geology, UGR</span></div>
-        <div class="mini" id="mini" hidden title="Sección pulida al microscopio · Polished section under the microscope"></div>
       </div>
       </div>
       <div class="cta">
@@ -848,10 +847,10 @@ document.getElementById("gp").addEventListener("click",()=>step(-1));
 document.getElementById("gn").addEventListener("click",()=>step(1));
 strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{const old=b.innerHTML;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent=lang==="es"?"Copiado":"Copied"}catch(e){b.textContent=lang==="es"?"Selecciona y copia el texto":"Select and copy the text"}setTimeout(()=>b.innerHTML=old,1600)}));
-if(IM[0]){document.getElementById("por").src=IM[0];document.getElementById("porbox").hidden=false;const sb=document.getElementById("scopebox"),mi=document.getElementById("mini");mi.appendChild(document.getElementById("micro"));sb.remove();mi.hidden=false}
+if(IM[0]){document.getElementById("por").src=IM[0];document.getElementById("porbox").hidden=false;document.getElementById("scopebox").remove()}
 if(IM[1])document.getElementById("gnote").hidden=true;
 
-micro();newStone();setLang(lang);
+if(document.getElementById("micro"))micro();newStone();setLang(lang);
 }
 </script>
 </body>
