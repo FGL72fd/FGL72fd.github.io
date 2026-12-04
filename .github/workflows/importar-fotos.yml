@@ -1,0 +1,88 @@
+name: Importar fotos de la web original
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/importar-fotos.yml
+
+permissions:
+  contents: write
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Descargar y optimizar
+        shell: python
+        run: |
+          import re, json, os, io, html as H, urllib.request
+          from PIL import Image, ImageOps
+          B = "https://wpd.ugr.es/~gervilla/"
+          PAGES = [
+            ("galeria", "photo-gallery/"),
+            ("galeria", "galeria/"),
+            ("campo", "geological-field-pictures/"),
+            ("transmitida", "microphotographs-obtained-by-transmitted-light-optical-microscopy/"),
+            ("reflejada", "microphotographs-obtained-by-reflected-light-optical-microscopy/"),
+          ]
+          UA = {"User-Agent": "Mozilla/5.0 (importador de fotos de FGL72fd)"}
+          def get(u):
+            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=90).read()
+          def clean(t):
+            return H.unescape(re.sub(r"<[^>]+>", "", t or "")).strip()
+          man = {"galeria": [], "campo": [], "transmitida": [], "reflejada": []}
+          seen = set()
+          # ver subpáginas que enlace la galería, por si hay más apartados
+          try:
+            g = get(B + "photo-gallery/").decode("utf-8", "ignore")
+            print("Enlaces en la galería:", sorted(set(re.findall(r'href="(https://wpd\.ugr\.es/~gervilla/[^"#]+)"', g))))
+          except Exception as e:
+            print("aviso", e)
+          for sec, path in PAGES:
+            try:
+              page = get(B + path).decode("utf-8", "ignore")
+            except Exception as e:
+              print("No se pudo leer", path, e); continue
+            caps = {}
+            for f in re.finditer(r"<figure[^>]*>((?:(?!<figure).)*?)</figure>", page, re.S):
+              s = re.search(r'src="([^"]+)"', f.group(1)); c = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", f.group(1), re.S)
+              if s and c: caps[s.group(1)] = clean(c.group(1))
+            for m in re.finditer(r"<img[^>]+>", page):
+              tag = m.group(0)
+              s = re.search(r'src="([^"]+wp-content/uploads/[^"]+\.(?:jpe?g|png|webp))"', tag, re.I)
+              if not s: continue
+              u = s.group(1)
+              if re.search(r"ugr-|A9Rkf|logo|icon", u, re.I): continue
+              full = re.sub(r"-\d+x\d+(?=\.\w+$)", "", u)
+              key = os.path.basename(full).lower()
+              if key in seen: continue
+              seen.add(key)
+              alt = re.search(r'alt="([^"]*)"', tag)
+              cap = caps.get(u) or (clean(alt.group(1)) if alt else "")
+              data = None
+              for cand in (full, u):
+                try:
+                  data = get(cand); break
+                except Exception as e:
+                  print("fallo", cand, e)
+              if not data: continue
+              im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+              n = len(man[sec]) + 1
+              name = f"{n:02d}-" + re.sub(r"[^a-z0-9]+", "-", os.path.splitext(key)[0]).strip("-") + ".jpg"
+              os.makedirs(f"fotos/{sec}/min", exist_ok=True)
+              big = im.copy(); big.thumbnail((1600, 1600)); big.save(f"fotos/{sec}/{name}", quality=82, optimize=True, progressive=True)
+              sm = im.copy(); sm.thumbnail((520, 520)); sm.save(f"fotos/{sec}/min/{name}", quality=78, optimize=True, progressive=True)
+              man[sec].append({"f": f"fotos/{sec}/{name}", "min": f"fotos/{sec}/min/{name}", "w": big.width, "h": big.height, "pie": cap, "origen": full})
+          json.dump(man, open("fotos/fotos.json", "w"), ensure_ascii=False, indent=1)
+          for k, v in man.items(): print(k, len(v))
+      - name: Guardar en el repositorio
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Importar todas las fotos de la Galería original
+          file_pattern: fotos
