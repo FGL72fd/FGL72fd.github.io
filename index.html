@@ -50,6 +50,7 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
     <nav class="nav" aria-label="Secciones">
       <a href="#inicio"><span lang="es">Inicio</span><span lang="en">Home</span></a>
       <a href="#investigacion"><span lang="es">Investigación</span><span lang="en">Research</span></a>
+      <a href="#roca-movil"><span lang="es">Del yacimiento al móvil</span><span lang="en">Ore to phone</span></a>
       <a href="#publicaciones"><span lang="es">Publicaciones</span><span lang="en">Publications</span></a>
       <a href="#gemologia"><span lang="es">Gemología</span><span lang="en">Gemmology</span></a>
       <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
@@ -168,6 +169,35 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
   </div>
 </section>
 
+
+<style>
+.uso{background:var(--panel);border-block:1px solid var(--line)}
+.uso .lead{margin-bottom:24px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.mc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.mc .path{display:flex;align-items:center;gap:8px}
+.mc .path svg{flex:none}
+.mc .sym{font:800 30px/1 Archivo,sans-serif;letter-spacing:-.02em}
+.mc h3{margin:0;font-size:19px}
+.mc .min{font-size:14px;color:var(--mut);margin:0}
+.mc .min i{font-style:normal;color:var(--ink);font-weight:600}
+.mc p{margin:0;font-size:15px;line-height:1.5}
+.mc .dato{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px}
+.mc .dato b{display:block;font:700 22px Archivo,sans-serif;color:var(--link);white-space:nowrap}
+.mc .tuyo{font-size:13px;color:var(--mut)}
+.src{font-size:13px;color:var(--mut);margin:18px 0 0}
+@media(max-width:1100px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.route{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band uso" id="roca-movil">
+  <div class="wrap">
+    <h2><span lang="es">Del yacimiento a tu bolsillo</span><span lang="en">From the ore deposit to your pocket</span></h2>
+    <p class="lead"><span lang="es">Los metales que se investigan en estas rocas del manto acaban en tu móvil, en tu coche y en tu cocina. Este es el camino de cinco de ellos.</span><span lang="en">The metals studied in these mantle rocks end up in your phone, your car and your kitchen. Here is the journey of five of them.</span></p>
+    <div class="route" id="route"></div>
+    <p class="src"><span lang="es">Fuentes de los datos: World Platinum Investment Council (2025), Agencia Internacional de la Energía, USGS (2024) y Deutsches Kupferinstitut.</span><span lang="en">Data sources: World Platinum Investment Council (2025), International Energy Agency, USGS (2024) and Deutsches Kupferinstitut.</span></p>
+  </div>
+</section>
 <style>
 .pubs{background:var(--panel);border-block:1px solid var(--line)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
@@ -380,7 +410,26 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const root=document.documentElement;
 let lang="es",yr="all",gal="all";
 try{lang=localStorage.getItem("fgl-lang")||"es"}catch(e){}
-function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;document.getElementById("l-es").setAttribute("aria-pressed",l==="es");document.getElementById("l-en").setAttribute("aria-pressed",l==="en");document.getElementById("pq").placeholder=l==="es"?"Buscar título, revista o autor":"Search title, journal or author";try{localStorage.setItem("fgl-lang",l)}catch(e){}renderPubs();renderGal()}
+
+const ICO={
+ car:'<svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><path d="M6 26l5-11c1-2 3-3 5-3h22c2 0 4 1 5 3l6 11v6H6z" fill="currentColor" opacity=".9"/><path d="M15 15h11v8H12zM30 15h9l3 8H30z" fill="var(--bg)" opacity=".85"/><circle cx="16" cy="32" r="5" fill="var(--ink)"/><circle cx="41" cy="32" r="5" fill="var(--ink)"/><circle cx="16" cy="32" r="2" fill="var(--bg)"/><circle cx="41" cy="32" r="2" fill="var(--bg)"/></svg>',
+ bat:'<svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="6" y="8" width="40" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="47" y="15" width="4" height="10" rx="1" fill="currentColor"/><rect x="10" y="12" width="10" height="16" rx="1.5" fill="currentColor"/><rect x="22" y="12" width="10" height="16" rx="1.5" fill="currentColor" opacity=".7"/><rect x="34" y="12" width="8" height="16" rx="1.5" fill="currentColor" opacity=".4"/></svg>',
+ phone:'<svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="18" y="2" width="20" height="36" rx="4" fill="currentColor"/><rect x="21" y="6" width="14" height="25" rx="1.5" fill="var(--bg)" opacity=".85"/><circle cx="28" cy="34.5" r="1.6" fill="var(--bg)"/></svg>',
+ cable:'<svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 30c10 0 10-20 22-20s12 20 26 20" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M4 30c10 0 10-20 22-20s12 20 26 20" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5" opacity=".7"/></svg>',
+ pan:'<svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><ellipse cx="22" cy="22" rx="17" ry="10" fill="currentColor"/><ellipse cx="22" cy="20" rx="13" ry="6.5" fill="var(--bg)" opacity=".5"/><rect x="37" y="19" width="17" height="5" rx="2.5" fill="currentColor"/></svg>'};
+const MET=[
+ {s:"Pt",c:"#c9d0d7",ico:"car",es:{n:"Platino y paladio",min:"<i>Sperrylita</i> PtAs₂ y <i>laurita</i> RuS₂, en sulfuros magmáticos y cromititas",u:"Catalizadores de los coches, que transforman los gases tóxicos del escape; también pilas de hidrógeno y electrónica.",d:"29–42 %",dt:"de la demanda de platino es para automoción (últimos cinco años)",t:"Línea de investigación: el papel del arsénico en el platino del magma."},
+  en:{n:"Platinum and palladium",min:"<i>Sperrylite</i> PtAs₂ and <i>laurite</i> RuS₂, in magmatic sulfides and chromitites",u:"Car catalytic converters that turn toxic exhaust gases harmless; also hydrogen fuel cells and electronics.",d:"29–42%",dt:"of platinum demand goes to cars (last five years)",t:"Research line: how arsenic controls platinum in magma."}},
+ {s:"Ni",c:"#e2d6a4",ico:"bat",es:{n:"Níquel",min:"<i>Pentlandita</i> (Fe,Ni)₉S₈, en depósitos magmáticos de sulfuros de Ni-Cu",u:"Baterías de los coches eléctricos y acero inoxidable.",d:"≈ 40 kg",dt:"de níquel en un coche eléctrico medio; un coche de gasolina no lleva",t:"Línea de investigación: depósitos magmáticos de sulfuros de Ni-Cu."},
+  en:{n:"Nickel",min:"<i>Pentlandite</i> (Fe,Ni)₉S₈, in Ni-Cu magmatic sulfide deposits",u:"Electric-car batteries and stainless steel.",d:"≈ 40 kg",dt:"of nickel in an average electric car; a petrol car has none",t:"Research line: Ni-Cu magmatic sulfide deposits."}},
+ {s:"Co",c:"#b8a7c9",ico:"phone",es:{n:"Cobalto",min:"<i>Skutterudita</i> y otros arseniuros de Co-Ni, como en Bou Azzer (Marruecos)",u:"Baterías de móviles, portátiles y coches eléctricos.",d:"≈ 75 %",dt:"del cobalto de mina salió de la R. D. del Congo en 2024",t:"Línea de investigación: arseniuros de Co-Ni; Bou Azzer es uno de los pocos yacimientos donde el cobalto es el metal principal."},
+  en:{n:"Cobalt",min:"<i>Skutterudite</i> and other Co-Ni arsenides, as at Bou Azzer (Morocco)",u:"Batteries for phones, laptops and electric cars.",d:"≈ 75%",dt:"of mined cobalt came from DR Congo in 2024",t:"Research line: Co-Ni arsenides; Bou Azzer is one of the few deposits where cobalt is the main metal."}},
+ {s:"Cu",c:"#e6c43c",ico:"cable",es:{n:"Cobre",min:"<i>Calcopirita</i> CuFeS₂, como en la mina El Teniente (Chile)",u:"Cables, motores eléctricos, redes y aerogeneradores.",d:"× 3",dt:"cobre en un coche eléctrico frente a uno de gasolina (unos 25 kg)",t:"Trabajo de campo en El Teniente, la mayor mina subterránea de cobre del mundo."},
+  en:{n:"Copper",min:"<i>Chalcopyrite</i> CuFeS₂, as at the El Teniente mine (Chile)",u:"Cables, electric motors, power grids and wind turbines.",d:"× 3",dt:"copper in an electric car versus a petrol car (about 25 kg)",t:"Fieldwork at El Teniente, the world's largest underground copper mine."}},
+ {s:"Cr",c:"#8c939b",ico:"pan",es:{n:"Cromo",min:"<i>Cromita</i> (Fe,Mg)Cr₂O₄, en cromititas de ofiolitas, como las de Cuba",u:"El acero inoxidable de cubiertos, fregaderos y quirófanos: el cromo es lo que evita que se oxide.",d:"Inox",dt:"sin cromo no hay acero inoxidable",t:"Línea de investigación: génesis y metamorfismo de las cromititas ofiolíticas."},
+  en:{n:"Chromium",min:"<i>Chromite</i> (Fe,Mg)Cr₂O₄, in ophiolitic chromitites such as those of Cuba",u:"Stainless steel in cutlery, sinks and operating theatres: chromium is what stops it rusting.",d:"Stainless",dt:"no chromium, no stainless steel",t:"Research line: genesis and metamorphism of ophiolitic chromitites."}}];
+function renderRoute(){document.getElementById("route").innerHTML=MET.map(m=>{const x=m[lang];return `<article class="mc"><div class="path"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="${m.c}" stroke="#5b6168"/><text x="20" y="25" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#17191d">${m.s}</text></svg><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h18M14 1l5 5-5 5" fill="none" stroke="var(--mut)" stroke-width="2"/></svg><span style="color:var(--ink)">${ICO[m.ico]}</span></div><h3>${x.n}</h3><p class="min">${x.min}</p><p>${x.u}</p><div class="dato"><b>${x.d}</b>${x.dt}</div><p class="tuyo">${x.t}</p></article>`}).join("")}
+function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;document.getElementById("l-es").setAttribute("aria-pressed",l==="es");document.getElementById("l-en").setAttribute("aria-pressed",l==="en");document.getElementById("pq").placeholder=l==="es"?"Buscar título, revista o autor":"Search title, journal or author";try{localStorage.setItem("fgl-lang",l)}catch(e){}renderPubs();renderGal();renderRoute()}
 function renderPubs(){
   const q=document.getElementById("pq").value.trim().toLowerCase();
   const r=P.filter(p=>(yr==="all"||p.y==+yr)&&(!q||(p.t+p.a+p.j).toLowerCase().includes(q)));
