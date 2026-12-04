@@ -208,12 +208,22 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
 .gpanel{display:none}
 .gpanel.on{display:block}
 .card2{background:#1d1724;border:1px solid #332b3e;border-radius:16px;padding:clamp(16px,2.5vw,28px)}
-.gems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
-.gem-b{all:unset;cursor:pointer;display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:14px;border:1px solid transparent;text-align:center;font-weight:600;font-size:15px}
-.gem-b svg{width:100%;max-width:130px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.gems{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-bottom:18px}
+.gem-b{all:unset;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:4px;padding:10px 4px;border-radius:12px;border:1px solid transparent;text-align:center;font-weight:600;font-size:14px;line-height:1.2}
+.gem-b svg{width:64px;height:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.gem-b small{font-weight:400;font-size:12px;color:#a89fb5}
+.gem-b:hover{background:#251d2e}
 .gem-b[aria-pressed=true]{border-color:#e9d27a;background:#251d2e}
 .gem-b:focus-visible{outline:2px solid #e9d27a}
-.ficha{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.ficha{display:grid;grid-template-columns:200px minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start;border-top:1px solid #332b3e;padding-top:20px}
+.ficha .big svg{width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55));touch-action:none}
+.ficha .vn{color:#e9d27a;font-weight:600}
+.ficha .vl{color:#a89fb5;font-size:14px;margin:6px 0 6px}
+.vars{display:flex;flex-wrap:wrap;gap:6px}
+.vars button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3a3346;font-size:14px;color:#e6e0ee}
+.vars button i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.vars button[aria-pressed=true]{border-color:#e9d27a;background:#2a2233}
+.vars button:focus-visible{outline:2px solid #e9d27a}
 .ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
 .ficha dt{color:#a89fb5;font-size:14px}
 .ficha dd{margin:0;font-weight:600}
@@ -253,7 +263,8 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
 .refs{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#b9b2c4;margin-top:14px}
 .refs b{color:#e9d27a}
 .note2{font-size:13px;color:#8f879b;margin:12px 0 0}
-@media(max-width:760px){.gems{grid-template-columns:repeat(3,minmax(0,1fr))}.ficha,.lab,.cutv{grid-template-columns:minmax(0,1fr)}.mnames{font-size:11px}.mohs{height:200px}}
+@media(max-width:900px){.ficha{grid-template-columns:160px minmax(0,1fr)}.ficha dl{grid-column:1/-1}}
+@media(max-width:760px){.ficha,.lab,.cutv{grid-template-columns:minmax(0,1fr)}.ficha .big{max-width:200px;margin:0 auto}.mnames{font-size:11px}.mohs{height:200px}}
 @media(max-width:420px){.pairs{grid-template-columns:minmax(0,1fr)}.nb li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band taller" id="gemologia">
@@ -273,7 +284,7 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
       <div class="card2">
         <div class="gems" id="gems"></div>
         <div class="ficha" id="ficha"></div>
-        <p class="note2"><span lang="es">Mueve el ratón (o el dedo) sobre las gemas para verlas destellar.</span><span lang="en">Move the mouse (or your finger) over the gems to see them sparkle.</span></p>
+        <p class="note2"><span lang="es">Pulsa una gema para ver su ficha y sus variedades. Mueve el ratón (o el dedo) sobre la gema grande para verla destellar.</span><span lang="en">Tap a gem to see its card and varieties. Move the mouse (or your finger) over the large gem to see it sparkle.</span></p>
       </div>
     </div>
 
@@ -394,19 +405,38 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
 .gnav button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid #3a3f46;border-radius:50%;color:#fff;font-size:20px}
 .gnav button:focus-visible{outline:2px solid var(--brass)}
 .note{font-size:13px;color:#8f949a;margin:10px 0 0}
+.gal .chip .n{font-weight:400;opacity:.7;margin-left:4px}
+.mdesc{color:#b9bcc1;margin:0 0 14px;max-width:70ch}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mosaic button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#24272c}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.mosaic button:hover img{transform:scale(1.06)}
+.mosaic button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,11,13,.94);display:grid;grid-template-rows:minmax(0,1fr) auto;padding:56px max(3vw,12px) 16px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px}
+.strip[hidden],.gnav[hidden],.mosaic[hidden],.mdesc[hidden]{display:none}
+.lb .cap{color:#e8e3d6;max-width:90ch;margin:12px auto 0;text-align:center;font-size:15px;line-height:1.5}
+.lb .cap small{display:block;color:#9da1a7;margin-top:4px}
+.lb button{all:unset;cursor:pointer;position:absolute;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px}
+.lb button:focus-visible{outline:2px solid var(--brass)}
+.lb .x{top:10px;right:12px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
 </style>
 <section class="band gal" id="galeria">
   <div class="wrap">
-    <h2><span lang="es">Galería: campo, mina y laboratorio</span><span lang="en">Gallery: field, mine and lab</span></h2>
-    <p class="lead"><span lang="es">Muestreo de cromititas en Bulgaria, minas en Chile y Turquía, macizos ultramáficos en los Andes y experimentos de sincrotrón en Suiza.</span><span lang="en">Sampling chromitites in Bulgaria, mines in Chile and Turkey, ultramafic massifs in the Andes and synchrotron experiments in Switzerland.</span></p>
+    <h2><span lang="es">Galería</span><span lang="en">Gallery</span></h2>
+    <p class="lead"><span lang="es">Más de doscientas imágenes: trabajo de campo en cuatro continentes, yacimientos y minas, y lo que se ve al microscopio en luz transmitida y en luz reflejada.</span><span lang="en">Over two hundred images: fieldwork on four continents, ore deposits and mines, and what the microscope shows in transmitted and reflected light.</span></p>
     <div class="gtabs" id="gtabs">
-      <button class="chip" data-g="all" aria-pressed="true"><span lang="es">Todo</span><span lang="en">All</span></button>
-      <button class="chip" data-g="campo" aria-pressed="false"><span lang="es">Campo</span><span lang="en">Field</span></button>
-      <button class="chip" data-g="mina" aria-pressed="false"><span lang="es">Minas</span><span lang="en">Mines</span></button>
-      <button class="chip" data-g="lab" aria-pressed="false"><span lang="es">Laboratorio y congresos</span><span lang="en">Lab and meetings</span></button>
+      <button class="chip" data-g="pers" aria-pressed="true"><span lang="es">Expediciones</span><span lang="en">Expeditions</span> <span class="n">14</span></button>
+      <button class="chip" data-g="campo" aria-pressed="false"><span lang="es">Campo y yacimientos</span><span lang="en">Field and ore deposits</span> <span class="n" data-c="campo"></span></button>
+      <button class="chip" data-g="transmitida" aria-pressed="false"><span lang="es">Luz transmitida</span><span lang="en">Transmitted light</span> <span class="n" data-c="transmitida"></span></button>
+      <button class="chip" data-g="reflejada" aria-pressed="false"><span lang="es">Luz reflejada</span><span lang="en">Reflected light</span> <span class="n" data-c="reflejada"></span></button>
     </div>
     <div class="strip" id="strip" tabindex="0" aria-label="Galería"></div>
-    <div class="gnav"><button id="gp" aria-label="Anterior">←</button><button id="gn" aria-label="Siguiente">→</button></div>
+    <div class="gnav" id="gnavw"><button id="gp" aria-label="Anterior">←</button><button id="gn" aria-label="Siguiente">→</button></div>
+    <p class="mdesc" id="mdesc" hidden></p>
+    <div class="mosaic" id="mosaic" hidden></div>
     <p class="note" id="gnote"><span lang="es">Ilustraciones provisionales: aquí irán las fotografías originales de la web actual.</span><span lang="en">Placeholder illustrations: the original photographs from the current site go here.</span></p>
   </div>
 </section>
@@ -465,6 +495,7 @@ footer a{color:#e6e2d9}
     </div>
   </div>
 </section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><figure><img id="lbi" alt=""></figure><p class="cap" id="lbc"></p><button class="x" id="lbx" aria-label="Cerrar">✕</button><button class="pv" id="lbp" aria-label="Anterior">←</button><button class="nx" id="lbn" aria-label="Siguiente">→</button></div>
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <span>Fernando Gervilla Linares © 2026</span>
@@ -507,39 +538,91 @@ const G=[
 const IM=window.IMGS||{};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const root=document.documentElement;
-let lang="es",yr="all",gal="all";
+let lang="es",yr="all",gal="pers",FOT=null;
 try{lang=localStorage.getItem("fgl-lang")||"es"}catch(e){}
 
 
 /* ---------- Taller de gemología ---------- */
 const T2=(es,en)=>({es,en});
+const V=(es,en,h,s,o={})=>Object.assign({n:T2(es,en),h,s},o);
 const GEMS=[
- {id:"dia",h:200,s:8,cut:"round",n:T2("Diamante","Diamond"),min:T2("Carbono puro (C), cúbico","Pure carbon (C), cubic"),col:T2("Incoloro; el nitrógeno le da tonos amarillos","Colourless; nitrogen gives it yellow tints"),H:"10",RI:"2,417",SG:"3,52",src:T2("Botsuana, Rusia, Canadá, Sudáfrica","Botswana, Russia, Canada, South Africa"),txt:T2("Su altísimo índice de refracción y su dispersión separan la luz blanca en colores: es el «fuego» del diamante.","Its very high refractive index and dispersion split white light into colours: the diamond's 'fire'.")},
- {id:"rub",h:350,s:78,cut:"oval",n:T2("Rubí","Ruby"),min:T2("Corindón, Al₂O₃","Corundum, Al₂O₃"),col:T2("Cromo","Chromium"),H:"9",RI:"1,762 – 1,770",SG:"4,00",src:T2("Myanmar (Mogok), Mozambique, Tailandia, Sri Lanka","Myanmar (Mogok), Mozambique, Thailand, Sri Lanka"),txt:T2("El mismo cromo que da el rojo hace que brille con fluorescencia roja bajo la luz ultravioleta.","The same chromium that makes it red makes it glow red under ultraviolet light.")},
- {id:"zaf",h:222,s:72,cut:"oval",n:T2("Zafiro","Sapphire"),min:T2("Corindón, Al₂O₃","Corundum, Al₂O₃"),col:T2("Hierro y titanio","Iron and titanium"),H:"9",RI:"1,762 – 1,770",SG:"4,00",src:T2("Sri Lanka, Madagascar, Myanmar, Cachemira, Australia","Sri Lanka, Madagascar, Myanmar, Kashmir, Australia"),txt:T2("Rubí y zafiro son el mismo mineral: solo cambia el elemento que lo colorea.","Ruby and sapphire are the same mineral: only the colouring element changes.")},
- {id:"esm",h:150,s:66,cut:"step",n:T2("Esmeralda","Emerald"),min:T2("Berilo, Be₃Al₂Si₆O₁₈","Beryl, Be₃Al₂Si₆O₁₈"),col:T2("Cromo y vanadio","Chromium and vanadium"),H:"7,5 – 8",RI:"1,577 – 1,583",SG:"2,72",src:T2("Colombia (Muzo, Chivor), Zambia, Brasil","Colombia (Muzo, Chivor), Zambia, Brazil"),txt:T2("Casi todas tienen inclusiones, el llamado «jardín»; por eso se talla en escalones, la «talla esmeralda».","Almost all have inclusions, the so-called 'garden'; that is why it is step cut, the 'emerald cut'.")},
- {id:"ame",h:282,s:52,cut:"round",n:T2("Amatista","Amethyst"),min:T2("Cuarzo, SiO₂","Quartz, SiO₂"),col:T2("Hierro e irradiación natural","Iron plus natural irradiation"),H:"7",RI:"1,544 – 1,553",SG:"2,65",src:T2("Brasil, Uruguay, Zambia","Brazil, Uruguay, Zambia"),txt:T2("Si se calienta, el violeta se vuelve amarillo: así se obtiene buena parte del «citrino» del mercado.","When heated, the purple turns yellow: that is how much of the 'citrine' on the market is made.")}];
-let gemSel=0,light=0.6;
+ {id:"dia",n:T2("Diamante","Diamond"),min:T2("Carbono puro (C), cúbico","Pure carbon (C), cubic"),H:"10",RI:"2,417",SG:"3,52",src:T2("Botsuana, Rusia, Canadá, Sudáfrica","Botswana, Russia, Canada, South Africa"),txt:T2("Su altísimo índice de refracción y su dispersión separan la luz blanca en colores: es el «fuego» del diamante.","Its very high refractive index and dispersion split white light into colours: the diamond's 'fire'."),
+  vars:[V("Incoloro","Colourless",200,8,{fire:1,lo:30,sp:58,col:T2("Sin elementos cromóforos","No colouring elements")}),V("Amarillo «canario»","'Canary' yellow",50,85,{fire:1,lo:35,sp:50,col:T2("Nitrógeno","Nitrogen")}),V("Rosa","Pink",335,55,{fire:1,lo:35,sp:50,col:T2("Deformación de la red cristalina","Crystal-lattice deformation")}),V("Azul","Blue",205,60,{fire:1,lo:30,sp:52,col:T2("Boro","Boron")})]},
+ {id:"cor",n:T2("Corindón","Corundum"),min:T2("Al₂O₃, trigonal","Al₂O₃, trigonal"),H:"9",RI:"1,762 – 1,770",SG:"4,00",src:T2("Myanmar (Mogok), Sri Lanka, Madagascar, Mozambique, Tailandia","Myanmar (Mogok), Sri Lanka, Madagascar, Mozambique, Thailand"),txt:T2("Rubí y zafiro son el mismo mineral: solo cambia el elemento que lo colorea. Se llama zafiro a todo corindón gema que no es rojo.","Ruby and sapphire are the same mineral: only the colouring element changes. Every gem corundum that is not red is called sapphire."),
+  vars:[V("Rubí","Ruby",350,78,{cut:"oval",col:T2("Cromo","Chromium")}),V("Zafiro azul","Blue sapphire",222,72,{cut:"oval",col:T2("Hierro y titanio","Iron and titanium")}),V("Padparadscha","Padparadscha",14,70,{cut:"oval",lo:30,col:T2("Cromo y hierro","Chromium and iron")}),V("Zafiro amarillo","Yellow sapphire",48,85,{cut:"oval",lo:30,col:T2("Hierro","Iron")})]},
+ {id:"ber",n:T2("Berilo","Beryl"),min:T2("Be₃Al₂Si₆O₁₈, hexagonal","Be₃Al₂Si₆O₁₈, hexagonal"),H:"7,5 – 8",RI:"≈ 1,57 – 1,60",SG:"2,67 – 2,90",src:T2("Colombia, Brasil, Zambia, Madagascar, Mozambique, EE. UU. (Utah)","Colombia, Brazil, Zambia, Madagascar, Mozambique, USA (Utah)"),txt:T2("Un solo mineral y seis gemas distintas. La esmeralda casi siempre tiene inclusiones, su «jardín»; por eso se talla en escalones.","One mineral, six different gems. Emerald almost always has inclusions, its 'garden'; that is why it is step cut."),
+  vars:[V("Esmeralda","Emerald",150,66,{cut:"step",col:T2("Cromo y vanadio","Chromium and vanadium")}),V("Aguamarina","Aquamarine",192,55,{cut:"step",lo:38,col:T2("Hierro (Fe²⁺)","Iron (Fe²⁺)")}),V("Morganita","Morganite",345,45,{cut:"oval",lo:45,col:T2("Manganeso (Mn²⁺)","Manganese (Mn²⁺)")}),V("Heliodoro","Heliodor",52,80,{cut:"step",lo:38,col:T2("Hierro (Fe³⁺)","Iron (Fe³⁺)")}),V("Goshenita","Goshenite",190,6,{cut:"step",lo:50,col:T2("Incoloro: sin cromóforos","Colourless: no chromophores")}),V("Berilo rojo","Red beryl",350,65,{cut:"oval",col:T2("Manganeso (Mn³⁺); muy raro, Utah","Manganese (Mn³⁺); very rare, Utah")})]},
+ {id:"cri",n:T2("Crisoberilo","Chrysoberyl"),min:T2("BeAl₂O₄, rómbico","BeAl₂O₄, orthorhombic"),H:"8,5",RI:"1,746 – 1,755",SG:"3,73",src:T2("Rusia (Urales), Sri Lanka, Brasil, Tanzania","Russia (Urals), Sri Lanka, Brazil, Tanzania"),txt:T2("La alejandrita cambia de color según la luz: verde con luz de día y rojo violáceo con luz incandescente. Pulsa sus dos variedades para verlo.","Alexandrite changes colour with the light: green in daylight, purplish red under incandescent light. Tap its two varieties to see it."),
+  vars:[V("Alejandrita · luz de día","Alexandrite · daylight",160,45,{cut:"oval",col:T2("Cromo","Chromium")}),V("Alejandrita · luz incandescente","Alexandrite · incandescent light",330,55,{cut:"oval",col:T2("Cromo","Chromium")}),V("Ojo de gato (cimofana)","Cat's eye (cymophane)",55,60,{cut:"cab",pat:"eye",col:T2("Hierro; el ojo lo producen finas agujas paralelas","Iron; the eye comes from fine parallel needles")})]},
+ {id:"esp",n:T2("Espinela","Spinel"),min:T2("MgAl₂O₄, cúbica","MgAl₂O₄, cubic"),H:"8",RI:"1,718",SG:"3,60",src:T2("Myanmar, Sri Lanka, Tanzania (Mahenge), Vietnam","Myanmar, Sri Lanka, Tanzania (Mahenge), Vietnam"),txt:T2("Durante siglos se confundió con el rubí: el «rubí del Príncipe Negro» de la corona británica es en realidad una espinela.","For centuries it was mistaken for ruby: the 'Black Prince's Ruby' in the British crown is actually a spinel."),
+  vars:[V("Roja","Red",352,75,{col:T2("Cromo","Chromium")}),V("Rosa","Pink",335,65,{lo:35,col:T2("Cromo","Chromium")}),V("Azul","Blue",225,55,{col:T2("Cobalto o hierro","Cobalt or iron")})]},
+ {id:"top",n:T2("Topacio","Topaz"),min:T2("Al₂SiO₄(F,OH)₂, rómbico","Al₂SiO₄(F,OH)₂, orthorhombic"),H:"8",RI:"1,609 – 1,637",SG:"3,53",src:T2("Brasil (Ouro Preto), Pakistán, Rusia, Sri Lanka","Brazil (Ouro Preto), Pakistan, Russia, Sri Lanka"),txt:T2("Es el mineral 8 de la escala de Mohs. Casi todo el topacio azul del mercado es incoloro irradiado y calentado.","It is mineral 8 on the Mohs scale. Almost all blue topaz on the market is colourless topaz that has been irradiated and heated."),
+  vars:[V("Imperial","Imperial",22,80,{cut:"oval",lo:30,col:T2("Cromo y centros de color","Chromium and colour centres")}),V("Azul","Blue",198,70,{cut:"oval",lo:38,col:T2("Centros de color (irradiación)","Colour centres (irradiation)")}),V("Incoloro","Colourless",200,5,{cut:"oval",lo:50,col:T2("Sin cromóforos","No chromophores")})]},
+ {id:"gra",n:T2("Granates","Garnets"),min:T2("Grupo de silicatos cúbicos X₃Y₂(SiO₄)₃","Group of cubic silicates X₃Y₂(SiO₄)₃"),H:"6,5 – 7,5",RI:"1,71 – 1,89",SG:"3,6 – 4,3",src:T2("India, Sri Lanka, Madagascar, Kenia y Tanzania (tsavorita), Rusia (demantoide)","India, Sri Lanka, Madagascar, Kenya and Tanzania (tsavorite), Russia (demantoid)"),txt:T2("No es un mineral sino una familia. El demantoide dispersa la luz más que el diamante y suele tener inclusiones en «cola de caballo».","Not one mineral but a family. Demantoid disperses light more than diamond and often shows 'horsetail' inclusions."),
+  vars:[V("Piropo","Pyrope",352,80,{lo:12,col:T2("Mg-Al; cromo y hierro","Mg-Al; chromium and iron")}),V("Almandino","Almandine",340,65,{lo:10,col:T2("Fe-Al; hierro","Fe-Al; iron")}),V("Rodolita","Rhodolite",325,55,{lo:20,col:T2("Piropo-almandino; hierro","Pyrope-almandine; iron")}),V("Espesartina","Spessartine",22,90,{lo:22,col:T2("Mn-Al; manganeso","Mn-Al; manganese")}),V("Tsavorita (grosularia)","Tsavorite (grossular)",140,70,{col:T2("Ca-Al; vanadio y cromo","Ca-Al; vanadium and chromium")}),V("Hesonita (grosularia)","Hessonite (grossular)",28,70,{lo:20,col:T2("Ca-Al; hierro y manganeso","Ca-Al; iron and manganese")}),V("Demantoide (andradita)","Demantoid (andradite)",95,70,{fire:1,col:T2("Ca-Fe; cromo","Ca-Fe; chromium")})]},
+ {id:"tur",n:T2("Turmalinas","Tourmalines"),min:T2("Borosilicato complejo, trigonal","Complex borosilicate, trigonal"),H:"7 – 7,5",RI:"1,62 – 1,64",SG:"3,0 – 3,2",src:T2("Brasil, Afganistán, Mozambique, Nigeria, Madagascar","Brazil, Afghanistan, Mozambique, Nigeria, Madagascar"),txt:T2("Tiene más colores que ninguna otra gema y un pleocroísmo muy fuerte. Al calentarla o presionarla se carga de electricidad.","It comes in more colours than any other gem and is strongly pleochroic. Heated or squeezed, it becomes electrically charged."),
+  vars:[V("Rubelita","Rubellite",338,70,{cut:"step",col:T2("Manganeso","Manganese")}),V("Indigolita","Indicolite",215,60,{cut:"step",col:T2("Hierro","Iron")}),V("Verdelita","Verdelite",130,50,{cut:"step",col:T2("Hierro y titanio","Iron and titanium")}),V("Paraíba","Paraíba",180,90,{cut:"oval",lo:35,col:T2("Cobre","Copper")}),V("Sandía (bicolor)","Watermelon",130,55,{cut:"cab",pat:"melon",col:T2("Zonación: rosa (Mn) en el centro, verde (Fe) fuera","Zoning: pink (Mn) core, green (Fe) rim")}),V("Acroíta","Achroite",200,5,{cut:"step",lo:50,col:T2("Incolora","Colourless")}),V("Chorlo","Schorl",230,8,{cut:"step",lo:3,sp:22,col:T2("Hierro; opaca y negra","Iron; black and opaque")})]},
+ {id:"per",n:T2("Peridoto","Peridot"),min:T2("Olivino (Mg,Fe)₂SiO₄, rómbico","Olivine (Mg,Fe)₂SiO₄, orthorhombic"),H:"6,5 – 7",RI:"1,654 – 1,690",SG:"3,34",src:T2("Arizona (San Carlos), Pakistán, Myanmar, Egipto (Zabargad)","Arizona (San Carlos), Pakistan, Myanmar, Egypt (Zabargad)"),txt:T2("Es el olivino gema: el mismo mineral que forma la mayor parte de las peridotitas del manto. Su fuerte birrefringencia hace que las aristas se vean dobles.","It is gem olivine: the same mineral that makes up most mantle peridotites. Its strong birefringence makes facet edges look doubled."),
+  vars:[V("Verde oliva","Olive green",80,75,{col:T2("Hierro (Fe²⁺): es idiocromático","Iron (Fe²⁺): it is idiochromatic")})]},
+ {id:"zir",n:T2("Circón","Zircon"),min:T2("ZrSiO₄, tetragonal","ZrSiO₄, tetragonal"),H:"7,5",RI:"1,92 – 2,01",SG:"4,6 – 4,7",src:T2("Camboya, Sri Lanka, Myanmar, Australia","Cambodia, Sri Lanka, Myanmar, Australia"),txt:T2("Brilla casi como el diamante. Los circones de Jack Hills (Australia), de unos 4.400 millones de años, son los minerales más antiguos conocidos de la Tierra.","It sparkles almost like diamond. The Jack Hills zircons (Australia), about 4.4 billion years old, are the oldest known minerals on Earth."),
+  vars:[V("Azul","Blue",195,65,{fire:1,lo:35,col:T2("Tratamiento térmico","Heat treatment")}),V("Incoloro","Colourless",200,6,{fire:1,lo:40,col:T2("Tratamiento térmico","Heat treatment")}),V("Amarillo-marrón","Yellow-brown",35,70,{fire:1,lo:25,col:T2("Natural, por radiación","Natural, from radiation")})]},
+ {id:"cua",n:T2("Cuarzo","Quartz"),min:T2("SiO₂, trigonal","SiO₂, trigonal"),H:"7",RI:"1,544 – 1,553",SG:"2,65",src:T2("Brasil, Uruguay, Bolivia, Madagascar, Zambia","Brazil, Uruguay, Bolivia, Madagascar, Zambia"),txt:T2("El mineral 7 de Mohs y el más común de la corteza. Calentada, la amatista se vuelve amarilla: así se obtiene buena parte del citrino.","Mineral 7 on the Mohs scale and the commonest in the crust. Heated amethyst turns yellow: that is how much citrine is made."),
+  vars:[V("Amatista","Amethyst",282,52,{col:T2("Hierro e irradiación natural","Iron plus natural irradiation")}),V("Citrino","Citrine",42,85,{lo:32,col:T2("Hierro; a menudo amatista calentada","Iron; often heated amethyst")}),V("Cuarzo rosa","Rose quartz",340,45,{cut:"cab",pat:"soft",col:T2("Microinclusiones fibrosas","Fibrous micro-inclusions")}),V("Cuarzo ahumado","Smoky quartz",30,25,{lo:12,col:T2("Aluminio e irradiación natural","Aluminium plus natural irradiation")}),V("Ametrino","Ametrine",282,52,{cut:"step",bi:44,col:T2("Amatista y citrino en el mismo cristal (Bolivia)","Amethyst and citrine in one crystal (Bolivia)")}),V("Cristal de roca","Rock crystal",200,5,{lo:50,col:T2("Incoloro","Colourless")})]},
+ {id:"cal",n:T2("Calcedonia","Chalcedony"),min:T2("Cuarzo microcristalino fibroso, SiO₂","Fibrous microcrystalline quartz, SiO₂"),H:"6,5 – 7",RI:"≈ 1,53 – 1,54",SG:"2,60",src:T2("Brasil, Uruguay, India, Australia (crisoprasa)","Brazil, Uruguay, India, Australia (chrysoprase)"),txt:T2("Cuarzo en cristales tan diminutos que no se ven ni con lupa. Es porosa y se tiñe con facilidad: muchas ágatas del mercado están teñidas.","Quartz in crystals too tiny to see even with a loupe. It is porous and easily dyed: many agates on the market are dyed."),
+  vars:[V("Ágata","Agate",25,45,{cut:"cab",pat:"band",col:T2("Bandas por impurezas de hierro","Bands from iron impurities")}),V("Ónice","Onyx",0,0,{cut:"cab",pat:"onyx",col:T2("Bandas rectas blancas y negras","Straight black and white bands")}),V("Cornalina","Carnelian",18,80,{cut:"cab",pat:"soft",col:T2("Óxidos de hierro","Iron oxides")}),V("Crisoprasa","Chrysoprase",130,55,{cut:"cab",pat:"soft",col:T2("Níquel","Nickel")}),V("Heliotropo","Bloodstone",150,45,{cut:"cab",pat:"spots",col:T2("Verde con manchas rojas de óxido de hierro","Green with red iron-oxide spots")}),V("Calcedonia azul","Blue chalcedony",205,35,{cut:"cab",pat:"soft",col:T2("Dispersión de la luz en la textura fibrosa","Light scattering in the fibrous texture")})]},
+ {id:"opa",n:T2("Ópalo","Opal"),min:T2("SiO₂·nH₂O, amorfo","SiO₂·nH₂O, amorphous"),H:"5,5 – 6,5",RI:"≈ 1,45",SG:"≈ 2,15",src:T2("Australia, Etiopía, México","Australia, Ethiopia, Mexico"),txt:T2("No es cristalino: son esferas de sílice ordenadas que difractan la luz y producen el «juego de colores». Mueve el ratón sobre él.","It is not crystalline: ordered silica spheres diffract light into the 'play of colour'. Move the mouse over it."),
+  vars:[V("Noble blanco","White precious",200,10,{cut:"cab",pat:"opal",col:T2("Difracción de la luz","Light diffraction")}),V("Negro","Black",230,30,{cut:"cab",pat:"opal",dark:1,col:T2("Difracción sobre fondo oscuro","Diffraction on a dark body")}),V("De fuego","Fire",18,90,{lo:30,col:T2("Óxidos de hierro (México)","Iron oxides (Mexico)")})]},
+ {id:"spo",n:T2("Espodumena","Spodumene"),min:T2("LiAlSi₂O₆, monoclínico (piroxeno)","LiAlSi₂O₆, monoclinic (pyroxene)"),H:"6,5 – 7",RI:"1,660 – 1,676",SG:"3,18",src:T2("Afganistán, Brasil, Madagascar, EE. UU. (Carolina del Norte, California)","Afghanistan, Brazil, Madagascar, USA (North Carolina, California)"),txt:T2("Tiene una exfoliación perfecta que la hace difícil de tallar, y un pleocroísmo muy marcado. La kunzita palidece si se expone mucho al sol.","Its perfect cleavage makes it hard to cut, and it is strongly pleochroic. Kunzite fades with long exposure to sunlight."),
+  vars:[V("Kunzita","Kunzite",318,45,{cut:"step",lo:40,col:T2("Manganeso","Manganese")}),V("Hiddenita","Hiddenite",120,50,{cut:"step",lo:35,col:T2("Cromo","Chromium")})]},
+ {id:"iol",n:T2("Iolita","Iolite"),min:T2("Cordierita Mg₂Al₄Si₅O₁₈, rómbica","Cordierite Mg₂Al₄Si₅O₁₈, orthorhombic"),H:"7 – 7,5",RI:"1,53 – 1,55",SG:"2,61",src:T2("India, Sri Lanka, Madagascar, Brasil","India, Sri Lanka, Madagascar, Brazil"),txt:T2("Gema de la cordierita, mineral que aparece en las fotos de luz transmitida de la Mina San Agustín. Su pleocroísmo es tan fuerte que pasa de azul violeta a gris amarillento al girarla.","The gem variety of cordierite, the mineral in the San Agustín Mine transmitted-light photos. It is so pleochroic that it turns from violet-blue to yellowish grey as you rotate it."),
+  vars:[V("Azul violeta","Violet-blue",240,50,{cut:"step",col:T2("Hierro","Iron")}),V("Gris amarillento (otra dirección)","Yellowish grey (other direction)",50,20,{cut:"step",lo:35,col:T2("Pleocroísmo: el mismo cristal visto en otra dirección","Pleochroism: the same crystal seen in another direction")})]},
+ {id:"jad",n:T2("Jade (jadeíta)","Jade (jadeite)"),min:T2("NaAlSi₂O₆, piroxeno en agregado","NaAlSi₂O₆, pyroxene aggregate"),H:"6,5 – 7",RI:"≈ 1,66",SG:"3,33",src:T2("Myanmar, Guatemala, Japón","Myanmar, Guatemala, Japan"),txt:T2("«Jade» son dos rocas distintas: jadeíta y nefrita. La jadeíta verde esmeralda translúcida, el «jade imperial», es la más valiosa.","'Jade' is two different rocks: jadeite and nephrite. Translucent emerald-green jadeite, 'imperial jade', is the most valuable."),
+  vars:[V("Jade imperial","Imperial jade",140,70,{cut:"cab",pat:"jade",col:T2("Cromo","Chromium")}),V("Lavanda","Lavender",280,30,{cut:"cab",pat:"jade",col:T2("Manganeso o hierro","Manganese or iron")})]},
+ {id:"nef",n:T2("Nefrita","Nephrite"),min:T2("Anfíbol (tremolita-actinolita) en agregado fibroso","Amphibole (tremolite-actinolite), fibrous aggregate"),H:"6 – 6,5",RI:"≈ 1,62",SG:"2,95",src:T2("China (Hotan), Nueva Zelanda, Canadá, Rusia","China (Hotan), New Zealand, Canada, Russia"),txt:T2("Sus fibras entrelazadas la hacen una de las piedras más tenaces que existen: por eso se usó para hachas y en la talla china durante milenios.","Its interlocking fibres make it one of the toughest stones known: hence its use for axes and in Chinese carving for millennia."),
+  vars:[V("Verde espinaca","Spinach green",125,40,{cut:"cab",pat:"jade",col:T2("Hierro","Iron")}),V("Blanca («grasa de cordero»)","White ('mutton fat')",45,25,{cut:"cab",pat:"jade",lo:55,col:T2("Pobre en hierro","Iron-poor")})]},
+ {id:"tuq",n:T2("Turquesa","Turquoise"),min:T2("CuAl₆(PO₄)₄(OH)₈·4H₂O, triclínica","CuAl₆(PO₄)₄(OH)₈·4H₂O, triclinic"),H:"5 – 6",RI:"≈ 1,61",SG:"2,6 – 2,9",src:T2("Irán (Nishapur), EE. UU. (Arizona, Nevada), China","Iran (Nishapur), USA (Arizona, Nevada), China"),txt:T2("Un fosfato de cobre y aluminio. Es porosa, por lo que muchas turquesas se estabilizan con resinas; las venillas oscuras son restos de la roca madre.","A copper-aluminium phosphate. It is porous, so many turquoises are stabilised with resin; the dark veinlets are remnants of the host rock."),
+  vars:[V("Azul cielo","Sky blue",185,60,{cut:"cab",pat:"turq",col:T2("Cobre","Copper")}),V("Con matriz","With matrix",175,45,{cut:"cab",pat:"turq",veins:1,col:T2("Cobre; venas de la roca encajante","Copper; veins of host rock")})]},
+ {id:"lap",n:T2("Lapislázuli","Lapis lazuli"),min:T2("Roca: lazurita, calcita y pirita","Rock: lazurite, calcite and pyrite"),H:"5 – 5,5",RI:"≈ 1,50",SG:"2,7 – 2,9",src:T2("Afganistán (Sar-e-Sang), Chile, Rusia (lago Baikal)","Afghanistan (Sar-e-Sang), Chile, Russia (Lake Baikal)"),txt:T2("Es una roca, no un mineral. Molido daba el azul ultramar de los pintores, más caro que el oro en el Renacimiento. Los destellos dorados son pirita.","It is a rock, not a mineral. Ground up, it gave painters ultramarine blue, dearer than gold in the Renaissance. The golden flecks are pyrite."),
+  vars:[V("Azul intenso con pirita","Deep blue with pyrite",228,70,{cut:"cab",pat:"lapis",col:T2("Azufre en la lazurita","Sulfur in lazurite")})]}
+];
+let gemSel=0,varSel=0,light=0.6;
 function facetsRound(){const F=[],R=100,P=(r,a)=>[r*Math.cos(a),r*Math.sin(a)],d=Math.PI/8;
  for(let k=0;k<8;k++){const a=k*Math.PI/4,t1=P(53,a),t2=P(53,a+Math.PI/4),s=P(78,a+d),g=P(R,a),sp=P(78,a-d),gm=P(R,a+d),g2=P(R,a+Math.PI/4);
   F.push({p:[t1,t2,s],a:a+d,k:"star"},{p:[t1,sp,g,s],a:a,k:"kite"},{p:[s,g,gm],a:a+d*.5,k:"ug"},{p:[s,gm,g2],a:a+d*1.5,k:"ug"})}
  const tb=[];for(let k=0;k<8;k++)tb.push(P(53,k*Math.PI/4));F.push({p:tb,a:0,k:"table"});return F}
 function facetsStep(){const F=[],L=[[96,70,22],[80,56,18],[64,42,14],[48,28,10]];
  for(let i=0;i<L.length-1;i++){const o=L[i],n=L[i+1];const ring=(w,h,c)=>[[-w+c,-h],[w-c,-h],[w,-h+c],[w,h-c],[w-c,h],[-w+c,h],[-w,h-c],[-w,-h+c]];const A=ring(...o),B=ring(...n);
-  for(let k=0;k<8;k++)F.push({p:[A[k],A[(k+1)%8],B[(k+1)%8],B[k]],a:k*Math.PI/4+i,k:"step"})}
- const l=L[3];F.push({p:[[-l[0]+l[2],-l[1]],[l[0]-l[2],-l[1]],[l[0],-l[1]+l[2]],[l[0],l[1]-l[2]],[l[0]-l[2],l[1]],[-l[0]+l[2],l[1]],[-l[0],l[1]-l[2]],[-l[0],-l[1]+l[2]]],a:0,k:"table"});return F}
+  for(let k=0;k<8;k++)F.push({p:[A[k],A[(k+1)%8],B[(k+1)%8],B[k]],a:k*Math.PI/4+i,k:"step",x:(A[k][0]+B[(k+1)%8][0])/2})}
+ const l=L[3];F.push({p:[[-l[0]+l[2],-l[1]],[l[0]-l[2],-l[1]],[l[0],-l[1]+l[2]],[l[0],l[1]-l[2]],[l[0]-l[2],l[1]],[-l[0]+l[2],l[1]],[-l[0],l[1]-l[2]],[-l[0],-l[1]+l[2]]],a:0,k:"table",x:0});return F}
 const FR=facetsRound(),FS=facetsStep();
-function gemSVG(g,lt,seed){const F=g.cut==="step"?FS:FR,sy=g.cut==="oval"?.8:1;let s=seed||7;const r=()=>(s=s*16807%2147483647)/2147483647;
- return F.map((f,i)=>{let L=g.id==="dia"?30+60*Math.abs(Math.cos(f.a*2+lt*6+i*.7)):18+46*Math.abs(Math.cos(f.a*2+lt*5+i*.9));if(f.k==="table")L+=8;
-  let h=g.h,sa=g.s;if(g.id==="dia"&&r()<.18&&L>55){h=(i*47+lt*300)%360;sa=70;L=60}
-  const pts=f.p.map(q=>q[0].toFixed(1)+","+(q[1]*sy).toFixed(1)).join(" ");return `<polygon points="${pts}" fill="hsl(${h} ${sa}% ${Math.min(L,92).toFixed(0)}%)" stroke="hsl(${g.h} ${Math.max(g.s-20,0)}% ${g.id==="dia"?85:70}%)" stroke-opacity=".55" stroke-width=".8"/>`}).join("")}
-function renderGems(){document.getElementById("gems").innerHTML=GEMS.map((g,i)=>`<button class="gem-b" data-i="${i}" aria-pressed="${i===gemSel}"><svg viewBox="-104 -104 208 208" aria-hidden="true">${gemSVG(g,light,i+3)}</svg>${g.n[lang]}</button>`).join("");
- const g=GEMS[gemSel],L=lang;const lab=L==="es"?["Mineral","Color debido a","Dureza (Mohs)","Índice de refracción","Densidad","Procedencia"]:["Mineral","Colour from","Hardness (Mohs)","Refractive index","Specific gravity","Origin"];
- document.getElementById("ficha").innerHTML=`<div><h3>${g.n[L]}</h3><p>${g.txt[L]}</p></div><dl><dt>${lab[0]}</dt><dd>${g.min[L]}</dd><dt>${lab[1]}</dt><dd>${g.col[L]}</dd><dt>${lab[2]}</dt><dd>${g.H}</dd><dt>${lab[3]}</dt><dd>${g.RI}</dd><dt>${lab[4]}</dt><dd>${g.SG}</dd><dt>${lab[5]}</dt><dd>${g.src[L]}</dd></dl>`}
-function shimmer(){document.querySelectorAll("#gems .gem-b").forEach(b=>{const i=+b.dataset.i;b.querySelector("svg").innerHTML=gemSVG(GEMS[i],light,i+3)})}
+function cabSVG(g,lt,seed){let s=seed||9;const r=()=>(s=s*16807%2147483647)/2147483647;const id="c"+(seed||0)+(g.pat||"")+Math.round(g.h);const ry=g.pat==="eye"||g.pat==="onyx"?75:85;
+ const base=g.dark?`hsl(${g.h} ${g.s}% 10%)`:g.pat==="onyx"?"#111":`hsl(${g.h} ${g.s}% ${g.lo?g.lo:45}%)`,hi=g.dark?`hsl(${g.h} ${g.s}% 22%)`:`hsl(${g.h} ${g.s}% ${Math.min((g.lo||45)+30,92)}%)`;
+ let x="";const cl=`clip-path="url(#k${id})"`;
+ if(g.pat==="band"){for(let i=0;i<9;i++)x+=`<ellipse cx="${-20+i*2}" cy="${10-i}" rx="${100-i*11}" ry="${(100-i*11)*.7}" fill="none" stroke="hsl(${g.h+(i%2?10:-10)} ${g.s+(i%3)*10}% ${30+(i%3)*22}%)" stroke-width="${5+r()*5}" ${cl}/>`}
+ if(g.pat==="onyx"){for(let i=0;i<5;i++)x+=`<rect x="-110" y="${-60+i*26}" width="220" height="${7+r()*5}" fill="#f2efe8" opacity=".9" ${cl}/>`}
+ if(g.pat==="spots"){for(let i=0;i<14;i++)x+=`<circle cx="${r()*160-80}" cy="${r()*120-60}" r="${2+r()*6}" fill="#b3261e" opacity=".9" ${cl}/>`}
+ if(g.pat==="lapis"){for(let i=0;i<40;i++)x+=`<circle cx="${r()*180-90}" cy="${r()*140-70}" r="${.8+r()*2.2}" fill="hsl(48 90% ${55+lt*20}%)" ${cl}/>`;for(let i=0;i<5;i++)x+=`<ellipse cx="${r()*140-70}" cy="${r()*100-50}" rx="${8+r()*14}" ry="${4+r()*6}" fill="#e8ecf2" opacity=".35" ${cl}/>`}
+ if(g.pat==="turq"&&g.veins){for(let i=0;i<6;i++){let px=r()*160-80,py=r()*120-60,d=`M${px} ${py}`;for(let k=0;k<6;k++){px+=r()*30-15;py+=r()*30-15;d+=` L${px.toFixed(0)} ${py.toFixed(0)}`}x+=`<path d="${d}" stroke="#3b2f25" stroke-width="2" fill="none" ${cl}/>`}}
+ if(g.pat==="opal"){for(let i=0;i<60;i++){const cx=r()*180-90,cy=r()*140-70;x+=`<polygon points="${[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3+r(),R=5+r()*8;return (cx+Math.cos(a)*R).toFixed(0)+","+(cy+Math.sin(a)*R).toFixed(0)}).join(" ")}" fill="hsl(${(cx*2+cy*3+lt*400+i*7)%360} 85% ${g.dark?50:65}%)" opacity="${.35+.5*Math.abs(Math.sin(lt*6+i))}" ${cl}/>`}}
+ if(g.pat==="melon"){x+=`<ellipse rx="100" ry="85" fill="hsl(130 55% 32%)" ${cl}/><ellipse rx="82" ry="68" fill="#f3f0e6" opacity=".55" ${cl}/><ellipse rx="74" ry="61" fill="hsl(338 70% 50%)" ${cl}/>`}
+ if(g.pat==="jade"){for(let i=0;i<20;i++)x+=`<ellipse cx="${r()*180-90}" cy="${r()*140-70}" rx="${10+r()*20}" ry="${6+r()*12}" fill="hsl(${g.h} ${g.s}% ${(g.lo||45)+(r()*20-10)}%)" opacity=".35" ${cl}/>`}
+ if(g.pat==="eye")x+=`<rect x="${-6+(lt-.6)*60}" y="-80" width="10" height="160" fill="#fff8dc" opacity=".8" filter="url(#b${id})" ${cl}/>`;
+ return `<defs><radialGradient id="g${id}" cx="${.3+lt*.2}" cy=".3" r=".9"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${g.dark||g.pat==="onyx"?"#000":`hsl(${g.h} ${g.s}% ${Math.max((g.lo||45)-25,5)}%)`}"/></radialGradient><clipPath id="k${id}"><ellipse rx="100" ry="${ry}"/></clipPath><filter id="b${id}"><feGaussianBlur stdDeviation="3"/></filter></defs><ellipse rx="100" ry="${ry}" fill="url(#g${id})"/>${x}<ellipse cx="${-30+lt*20}" cy="${-ry*.45}" rx="40" ry="${ry*.18}" fill="#fff" opacity="${g.pat==="onyx"?.25:.35}"/>`}
+function gemSVG(g,lt,seed){if(g.cut==="cab")return cabSVG(g,lt,seed);const F=g.cut==="step"?FS:FR,sy=g.cut==="oval"?.8:1,lo=g.lo??18,sp=g.sp??46;let s=seed||7;const r=()=>(s=s*16807%2147483647)/2147483647;
+ return F.map((f,i)=>{let L=lo+sp*Math.abs(Math.cos(f.a*2+lt*5+i*.9));if(f.k==="table")L+=8;
+  let h=g.h,sa=g.s;if(g.bi!==undefined&&f.x>0){h=g.bi;sa=85}
+  if(g.fire&&r()<.18&&L>50){h=(i*47+lt*300)%360;sa=70;L=60}
+  const pts=f.p.map(q=>q[0].toFixed(1)+","+(q[1]*sy).toFixed(1)).join(" ");return `<polygon points="${pts}" fill="hsl(${h} ${sa}% ${Math.min(L,94).toFixed(0)}%)" stroke="hsl(${h} ${Math.max(sa-20,0)}% ${Math.min(lo+50,88)}%)" stroke-opacity=".55" stroke-width=".8"/>`}).join("")}
+const gv=(sp,vi)=>{const g=GEMS[sp],v=g.vars[vi];return Object.assign({id:g.id,cut:"round"},v)};
+function renderGems(){const L=lang;
+ document.getElementById("gems").innerHTML=GEMS.map((g,i)=>`<button class="gem-b" data-i="${i}" aria-pressed="${i===gemSel}"><svg viewBox="-104 -104 208 208" aria-hidden="true">${gemSVG(gv(i,0),.6,i+3)}</svg><span>${g.n[L]}</span><small>${g.vars.length>1?g.vars.length+(L==="es"?" variedades":" varieties"):""}</small></button>`).join("");
+ renderFicha()}
+function renderFicha(){const g=GEMS[gemSel],v=g.vars[varSel],L=lang;const lab=L==="es"?["Mineral","Color debido a","Dureza (Mohs)","Índice de refracción","Densidad","Procedencia","Variedades"]:["Mineral","Colour from","Hardness (Mohs)","Refractive index","Specific gravity","Origin","Varieties"];
+ document.getElementById("ficha").innerHTML=`<div class="big"><svg id="biggem" viewBox="-104 -104 208 208" aria-label="${esc(g.n[L]+" · "+v.n[L])}">${gemSVG(gv(gemSel,varSel),light,gemSel+3)}</svg></div><div><h3>${g.n[L]}${g.vars.length>1?` <span class="vn">· ${v.n[L]}</span>`:""}</h3><p>${g.txt[L]}</p>${g.vars.length>1?`<p class="vl">${lab[6]}</p><div class="vars">${g.vars.map((x,j)=>`<button data-v="${j}" aria-pressed="${j===varSel}"><i style="background:${x.pat==="onyx"?"#111":`hsl(${x.h} ${x.s}% ${x.dark?15:Math.min((x.lo??30)+20,80)}%)`}"></i>${x.n[L]}</button>`).join("")}</div>`:""}</div><dl><dt>${lab[0]}</dt><dd>${g.min[L]}</dd><dt>${lab[1]}</dt><dd>${v.col[L]}</dd><dt>${lab[2]}</dt><dd>${g.H}</dd><dt>${lab[3]}</dt><dd>${g.RI}</dd><dt>${lab[4]}</dt><dd>${g.SG}</dd><dt>${lab[5]}</dt><dd>${g.src[L]}</dd></dl>`}
 const gemsEl=document.getElementById("gems");
-gemsEl.addEventListener("click",e=>{const b=e.target.closest(".gem-b");if(!b)return;gemSel=+b.dataset.i;renderGems()});
-let shT=0;gemsEl.addEventListener("pointermove",e=>{const r=gemsEl.getBoundingClientRect();light=(e.clientX-r.left)/r.width+(e.clientY-r.top)/r.height*.3;const t=performance.now();if(t-shT>40){shT=t;shimmer()}});
+gemsEl.addEventListener("click",e=>{const b=e.target.closest(".gem-b");if(!b)return;gemSel=+b.dataset.i;varSel=0;gemsEl.querySelectorAll(".gem-b").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFicha();document.getElementById("ficha").scrollIntoView({behavior:"smooth",block:"nearest"})});
+document.getElementById("ficha").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;varSel=+b.dataset.v;renderFicha()});
+let shT=0;document.getElementById("ficha").addEventListener("pointermove",e=>{const bg=document.getElementById("biggem");if(!bg)return;const r=bg.getBoundingClientRect();light=Math.max(0,Math.min(1.4,(e.clientX-r.left)/r.width+(e.clientY-r.top)/r.height*.3));const t=performance.now();if(t-shT>40){shT=t;bg.innerHTML=gemSVG(gv(gemSel,varSel),light,gemSel+3)}});
 
 /* Laboratorio */
 const ISO=T2("Permanece oscura al girarla: isótropa (refracción simple)","Stays dark when rotated: isotropic (single refraction)");
@@ -628,9 +711,27 @@ function scene(g,i){
   const peaks=Array.from({length:5},(_,k)=>`${k*75},${(60+rnd()*40).toFixed(0)}`).join(" ");
   return `<svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="180" fill="${sky}"/><circle cx="${(200+rnd()*60).toFixed(0)}" cy="40" r="16" fill="#fff6dc" opacity=".8"/><polygon points="0,180 0,90 ${peaks} 300,90 300,180" fill="${far}"/><path d="M0 180V130q60-34 130-10t170-16v76z" fill="#3e4a3a"/><path d="M0 180v-24q90-22 300 4v20z" fill="#2b2f2a"/></svg>`;
 }
+const MDESC={campo:{es:"Macizos ultramáficos, cromititas y yacimientos de níquel, cobre, cobalto y platino: Serranía de Ronda, Beni Bousera, Norilsk, Cuba, Aguablanca, Bulgaria y Bou Azzer.",en:"Ultramafic massifs, chromitites and nickel, copper, cobalt and platinum deposits: Serranía de Ronda, Beni Bousera, Norilsk, Cuba, Aguablanca, Bulgaria and Bou Azzer."},transmitida:{es:"Láminas delgadas al microscopio de luz transmitida, la mayoría con nícoles cruzados.",en:"Thin sections under the transmitted-light microscope, mostly with crossed polars."},reflejada:{es:"Secciones pulidas al microscopio de luz reflejada: sulfuros, arseniuros, minerales del grupo del platino y cromita.",en:"Polished sections under the reflected-light microscope: sulfides, arsenides, platinum-group minerals and chromite."}};
 function renderGal(){
-  document.getElementById("strip").innerHTML=G.map((x,i)=>({x,i})).filter(o=>gal==="all"||o.x.g===gal).map(({x,i})=>`<figure class="card" style="margin:0">${IM[i+1]?`<img src="${IM[i+1]}" alt="${esc(x[lang])}" loading="lazy">`:scene(x.g,i)}<p>${esc(x[lang])}</p></figure>`).join("");
+  const pers=gal==="pers";
+  document.getElementById("strip").hidden=!pers;document.getElementById("gnavw").hidden=!pers;
+  document.getElementById("mosaic").hidden=pers;const md=document.getElementById("mdesc");md.hidden=pers;
+  if(pers){document.getElementById("strip").innerHTML=G.map((x,i)=>`<figure class="card" style="margin:0">${IM[i+1]?`<img src="${IM[i+1]}" alt="${esc(x[lang])}" loading="lazy">`:scene(x.g,i)}<p>${esc(x[lang])}</p></figure>`).join("");return}
+  md.textContent=MDESC[gal][lang];
+  const mo=document.getElementById("mosaic");
+  if(!FOT){mo.innerHTML=`<p class="note">${lang==="es"?"Cargando fotos…":"Loading photos…"}</p>`;return}
+  mo.innerHTML=FOT[gal].map((x,i)=>`<button data-i="${i}" aria-label="${esc((x[lang]||x.es||x.en).slice(0,90))}"><img src="fotos/min/${esc(x.n)}" alt="" loading="lazy" width="210" height="210"></button>`).join("");
 }
+let lbI=0;
+function lbShow(i){const L=FOT[gal];lbI=(i+L.length)%L.length;const x=L[lbI];const im=document.getElementById("lbi");im.src="fotos/"+x.n;im.alt=x[lang]||x.es||x.en;document.getElementById("lbc").innerHTML=`${esc(x[lang]||x.es||x.en)}<small>${lbI+1} / ${L.length}</small>`;document.getElementById("lb").hidden=false}
+function lbClose(){document.getElementById("lb").hidden=true}
+fetch("fotos/fotos.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{FOT=j;document.querySelectorAll("#gtabs [data-c]").forEach(s=>s.textContent=FOT[s.dataset.c].length);if(gal!=="pers")renderGal()}).catch(()=>{document.querySelectorAll("#gtabs [data-c]").forEach(s=>s.closest("button").hidden=true)});
+document.getElementById("mosaic").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)lbShow(+b.dataset.i)});
+document.getElementById("lbx").addEventListener("click",lbClose);
+document.getElementById("lbp").addEventListener("click",()=>lbShow(lbI-1));
+document.getElementById("lbn").addEventListener("click",()=>lbShow(lbI+1));
+document.getElementById("lb").addEventListener("click",e=>{if(e.target.id==="lb")lbClose()});
+document.addEventListener("keydown",e=>{if(document.getElementById("lb").hidden)return;if(e.key==="Escape")lbClose();if(e.key==="ArrowRight")lbShow(lbI+1);if(e.key==="ArrowLeft")lbShow(lbI-1)});
 function micro(){
   let s=20241989;const r=()=>(s=s*16807%2147483647)/2147483647;
   const poly=(cx,cy,R,n,f,st)=>{const pts=Array.from({length:n},(_,k)=>{const a=k/n*Math.PI*2+r()*.5,d=R*(.75+r()*.35);return `${(cx+Math.cos(a)*d).toFixed(1)},${(cy+Math.sin(a)*d).toFixed(1)}`}).join(" ");return `<polygon points="${pts}" fill="${f}" stroke="${st}" stroke-width="1.2"/>`};
