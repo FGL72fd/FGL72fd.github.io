@@ -38,6 +38,9 @@ section.band.pg-in{animation:pgin .35s ease both}
 @media (prefers-reduced-motion:reduce){section.band.pg-in{animation:none}}
 .nav a[aria-current=page]{background:#fff;color:var(--gar,#8a1c2b);font-weight:600}
 .nav a[aria-current=page]:hover,.nav a[aria-current=page]:focus-visible{background:#fff;color:var(--gar,#8a1c2b)}
+.lang button{display:inline-flex;align-items:center;padding:6px 10px}
+.lang .flag{width:28px;height:19px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);opacity:.55;transition:opacity .2s}
+.lang button[aria-pressed=true] .flag,.lang button:hover .flag{opacity:1}
 </style>
 </head>
 <body>
@@ -67,7 +70,7 @@ section.band.pg-in{animation:pgin .35s ease both}
       <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Idioma / Language">
-      <button id="l-es" aria-pressed="true">ES</button><button id="l-en" aria-pressed="false">EN</button>
+      <button id="l-es" aria-pressed="true" aria-label="Español" title="Español"><svg class="flag" viewBox="0 0 750 500" aria-hidden="true"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg></button><button id="l-en" aria-pressed="false" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukc)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
     </div>
   </div>
 </header>
