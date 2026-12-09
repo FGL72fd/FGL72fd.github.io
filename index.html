@@ -43,6 +43,17 @@ section.band.pg-in{animation:pgin .35s ease both}
 .lang button[aria-pressed=true] .flag,.lang button:hover .flag{opacity:1}
 .rsub{font-size:clamp(20px,2.2vw,26px);color:#2a2325;margin:-4px 0 12px}
 </style>
+<style id="desplegables">
+.top{position:sticky}
+.top .wrap{position:relative}
+.ddp{position:absolute;top:calc(100% - 4px);z-index:30;min-width:250px;max-width:min(420px,92vw);background:#fff;color:#2a2325;border-radius:12px;box-shadow:0 14px 34px rgba(60,10,20,.22),0 0 0 1px rgba(138,28,43,.12);padding:8px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s}
+.ddp.on{opacity:1;transform:none;pointer-events:auto}
+.ddp a{display:block;padding:8px 12px;border-radius:8px;color:#2a2325;text-decoration:none;font-size:15px;line-height:1.3}
+.ddp a:hover,.ddp a:focus-visible{background:#f6eef0;color:var(--gar,#8a1c2b);outline:none}
+.ddp .sep{height:1px;background:#eee3e5;margin:6px 8px}
+#docencia,#aficion,#m-condrulos,#m-pistas,#m-espana,#divulgacion,#sociedades,#ptabs,#gtab,#mtabs,#gtabs,section.band{scroll-margin-top:84px}
+@media (prefers-reduced-motion:reduce){.ddp{transition:none}}
+</style>
 </head>
 <body>
 
@@ -163,13 +174,13 @@ section.band.pg-in{animation:pgin .35s ease both}
       </ul>
     </div>
     <div>
-      <h2><span lang="es">Docencia</span><span lang="en">Teaching</span></h2>
+      <h2 id="docencia"><span lang="es">Docencia</span><span lang="en">Teaching</span></h2>
       <div class="teach">
         <div><h3><span lang="es">Grado</span><span lang="en">Undergraduate</span></h3><p><span lang="es">Mineralogía de menas, geología de yacimientos minerales y gemología.</span><span lang="en">Ore mineralogy, geology of ore deposits and gemmology.</span></p></div>
         <div><h3><span lang="es">Máster · Universidad de Granada</span><span lang="en">Master's · University of Granada</span></h3><p><span lang="es">Geología aplicada a los recursos minerales y energéticos (<a href="https://masteres.ugr.es/georec/" target="_blank" rel="noopener">GEOREC</a>).</span><span lang="en">Geology applied to mineral and energy resources (<a href="https://masteres.ugr.es/georec/" target="_blank" rel="noopener">GEOREC</a>).</span></p></div>
         <div><h3><span lang="es">Máster · UNIA y Universidad de Huelva</span><span lang="en">Master's · UNIA and University of Huelva</span></h3><p><span lang="es"><a href="https://www.unia.es/recursos-minerales" target="_blank" rel="noopener">Geología y gestión ambiental de los recursos minerales</a>.</span><span lang="en"><a href="https://www.unia.es/recursos-minerales" target="_blank" rel="noopener">Geology and environmental management of mineral resources</a>.</span></p></div>
       </div>
-      <h2 style="margin-top:34px"><span lang="es">Afición</span><span lang="en">Hobby</span></h2>
+      <h2 id="aficion" style="margin-top:34px"><span lang="es">Afición</span><span lang="en">Hobby</span></h2>
       <div class="teach">
         <div><h3><span lang="es">Estudio petrográfico de meteoritos</span><span lang="en">Petrographic study of meteorites</span></h3><p><span lang="es">Láminas delgadas de meteoritos al microscopio de polarización, tanto de luz transmitida como de luz reflejada. Descripción de algunos meteoritos en el apartado <a href="#meteoritos">Meteoritos</a>.</span><span lang="en">Thin sections of meteorites under the polarising microscope, in both transmitted and reflected light. Descriptions of some meteorites in the <a href="#meteoritos">Meteorites</a> section.</span></p></div>
       </div>
@@ -482,14 +493,14 @@ section.band.pg-in{animation:pgin .35s ease both}
     </div>
 
     <div class="mgal">
-      <h3><span lang="es">Cóndrulos al microscopio</span><span lang="en">Chondrules under the microscope</span></h3>
+      <h3 id="m-condrulos"><span lang="es">Cóndrulos al microscopio</span><span lang="en">Chondrules under the microscope</span></h3>
       <p class="lead" style="margin:6px 0 0"><span lang="es">Láminas delgadas de condritas vistas con luz polarizada y nícoles cruzados. Los cóndrulos son gotas de silicato fundido que cristalizaron en segundos, flotando en la nebulosa solar hace unos 4.567 millones de años.</span><span lang="en">Thin sections of chondrites under crossed polarised light. Chondrules are droplets of molten silicate that crystallised within seconds while floating in the solar nebula about 4,567 million years ago.</span></p>
       <div class="gl" id="mgl"></div>
     </div>
 
     <div class="mcols">
       <div>
-        <h3><span lang="es">¿Has encontrado un meteorito? Seis pistas</span><span lang="en">Found a meteorite? Six clues</span></h3>
+        <h3 id="m-pistas"><span lang="es">¿Has encontrado un meteorito? Seis pistas</span><span lang="en">Found a meteorite? Six clues</span></h3>
         <ul class="chk">
           <li><i class="ic">1</i><div><b><span lang="es">Costra de fusión</span><span lang="en">Fusion crust</span></b><span><span lang="es">Una película negra o marrón muy fina, como un barniz, formada al fundirse la superficie en la atmósfera.</span><span lang="en">A very thin black or brown skin, like varnish, from the surface melting in the atmosphere.</span></span></div></li>
           <li><i class="ic">2</i><div><b><span lang="es">Pesa más de lo esperado</span><span lang="en">Heavier than expected</span></b><span><span lang="es">Casi todos llevan hierro-níquel metálico y son más densos que una piedra corriente.</span><span lang="en">Almost all contain iron-nickel metal and are denser than an ordinary stone.</span></span></div></li>
@@ -507,7 +518,7 @@ section.band.pg-in{animation:pgin .35s ease both}
         <p class="msrc"><span lang="es">Si crees tener uno, no lo limpies ni lo cortes: consúltalo con un museo o una universidad.</span><span lang="en">If you think you have one, do not clean or cut it: show it to a museum or a university.</span></p>
       </div>
       <div>
-        <h3><span lang="es">Meteoritos caídos en España</span><span lang="en">Meteorites that fell in Spain</span></h3>
+        <h3 id="m-espana"><span lang="es">Meteoritos caídos en España</span><span lang="en">Meteorites that fell in Spain</span></h3>
         <ul class="esp">
           <li><span class="k">24 dic 1858 · Murcia</span><b>Molina de Segura</b><p><span lang="es">Condrita H5 de más de 100 kg que despertó a todo el pueblo en Nochebuena. Es la mayor caída recuperada en España y se conserva en el Museo Nacional de Ciencias Naturales.</span><span lang="en">An H5 chondrite of over 100 kg that woke the whole town on Christmas Eve. It is the largest meteorite fall recovered in Spain and is kept at the National Museum of Natural Sciences in Madrid.</span></p></li>
           <li><span class="k">1912 · Granada</span><b>Colomera</b><p><span lang="es">Siderito (octaedrita IIE) de unos 134 kg hallado bajo el patio de una casa: el gran meteorito metálico español, y granadino.</span><span lang="en">An iron (IIE octahedrite) of about 134 kg found beneath the courtyard of a house: Spain's great iron meteorite, from Granada.</span></p></li>
@@ -586,7 +597,7 @@ section.band.pg-in{animation:pgin .35s ease both}
 <section class="band links" id="enlaces">
   <div class="wrap">
     <div>
-      <h2><span lang="es">Divulgación</span><span lang="en">Outreach</span></h2>
+      <h2 id="divulgacion"><span lang="es">Divulgación</span><span lang="en">Outreach</span></h2>
       <ul class="ll">
         <li><a href="https://wpd.ugr.es/~gervilla/wp-content/uploads/2022/01/Edad-del-platino-en-Espana.pdf"><span class="t">La Edad del Platino en España</span><span class="s">PDF</span></a></li>
         <li><a href="https://www.youtube.com/watch?v=Aam6MGf-ouM"><span class="t"><span lang="es">El oro del río Darro (Granada)</span><span lang="en">Gold in the Darro river (Granada)</span></span><span class="s">Vídeo</span></a></li>
@@ -595,7 +606,7 @@ section.band.pg-in{animation:pgin .35s ease both}
       </ul>
     </div>
     <div>
-      <h2><span lang="es">Sociedades científicas</span><span lang="en">Scientific societies</span></h2>
+      <h2 id="sociedades"><span lang="es">Sociedades científicas</span><span lang="en">Scientific societies</span></h2>
       <ul class="ll">
         <li><a href="http://www.semineral.es/websem/"><span class="t">Sociedad Española de Mineralogía</span><span class="s">SEM</span></a></li>
         <li><a href="https://sociedadgeologica.org/"><span class="t">Sociedad Geológica de España</span><span class="s">SGE</span></a></li>
@@ -913,7 +924,7 @@ const PUBS={"ronda":[{"a":"González-Pérez, I., González-Jiménez, J.M., Dare,
 PUBS.recientes=P.map(p=>({a:p.a,y:p.y,t:p.t,j:p.j,u:"https://doi.org/"+p.d})).sort((x,z)=>z.y-x.y);
 for(const k in PUBS)PUBS[k].sort((x,z)=>z.y-x.y);
 const PUBT=[["recientes","Publicaciones recientes","Recent publications"],["ronda","Peridotitas de la Serranía de Ronda","Peridotites of the Serranía de Ronda"],["arsenico","El arsénico y los elementos del grupo del platino en sistemas magmáticos","Arsenic and platinum-group elements in magmatic systems"],["nicu","Depósitos magmáticos de sulfuros de Ni-Cu","Ni-Cu magmatic sulfide deposits"],["egp","Mineralogía de los elementos del grupo del platino","Platinum-group element mineralogy"],["cromititas","Génesis de cromititas en ofiolitas","Genesis of ophiolitic chromitites"],["metamorfismo","Alteración metamórfica de cromititas ofiolíticas","Metamorphic alteration of ophiolitic chromitites"],["coni","Mineralogía y génesis de arseniuros de Co-Ni (depósitos de «cinco elementos»)","Mineralogy and genesis of Co-Ni arsenides (five-element deposits)"],["otras","Otras publicaciones","Other publications"]];
-let ptab="recientes";
+window.PUBT=PUBT;let ptab="recientes";
 function renderPubs(){
   const L=lang==="es"?1:2,q=document.getElementById("pq").value.trim().toLowerCase();
   document.getElementById("ptabs").innerHTML=PUBT.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${!q&&t[0]===ptab}">${t[L]} <span class="n">${PUBS[t[0]].length}</span></button>`).join("");
@@ -1073,6 +1084,53 @@ if(document.getElementById("micro"))micro();newStone();setLang(lang);
     if(h===location.hash){e.preventDefault();show(h)}
   });
   show(location.hash,true);
+})();
+</script>
+<script>
+/* Menús desplegables al pasar el ratón por la barra superior */
+(function(){
+  if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const top=document.querySelector(".top .wrap"),nav=document.querySelector(".nav");
+  const sp=(es,en)=>`<span lang="es">${es}</span><span lang="en">${en}</span>`;
+  const lab=sel=>{const e=document.querySelector(sel);if(!e)return"";const c=e.cloneNode(true);c.querySelectorAll(".n").forEach(n=>n.remove());return c.innerHTML.trim().replace(/:(<\/span>)/g,"$1")};
+  const it=(html,h,o={})=>({html,h,...o});
+  const M={
+    inicio:[it(sp("Portada","Home"),"#inicio"),it(lab("#investigacion h2"),"#investigacion"),it(lab("#docencia"),"#docencia"),it(lab("#aficion"),"#aficion")],
+    publicaciones:(window.PUBT||[]).map(t=>it(sp(t[1],t[2]),"#publicaciones",{c:`#ptabs [data-t="${t[0]}"]`,s:"#ptabs"})),
+    gemologia:[it(lab("#trayectoria-gem h2"),"#trayectoria-gem"),it(lab("#gemologia h2"),"#gemologia"),"sep",
+      ...[...document.querySelectorAll("#gtab [data-p]")].filter(b=>b.dataset.p!=="g6").map(b=>it(b.innerHTML,"#gemologia",{c:`#gtab [data-p="${b.dataset.p}"]`,s:"#gtab"}))],
+    meteoritos:[...document.querySelectorAll("#mtabs [data-m]")].map(b=>it(b.innerHTML,"#meteoritos",{c:`#mtabs [data-m="${b.dataset.m}"]`,s:"#mtabs"})).concat(["sep",it(lab("#m-condrulos"),"#m-condrulos"),it(lab("#m-pistas"),"#m-pistas"),it(lab("#m-espana"),"#m-espana")]),
+    galeria:[...document.querySelectorAll("#gtabs [data-g]")].map(b=>it(lab(`#gtabs [data-g="${b.dataset.g}"]`),"#galeria",{c:`#gtabs [data-g="${b.dataset.g}"]`,s:"#gtabs"})),
+    enlaces:[it(lab("#divulgacion"),"#divulgacion"),it(lab("#sociedades"),"#sociedades")],
+    contacto:[...document.querySelectorAll("#contacto .cbox .k")].map(k=>it(k.innerHTML,"#contacto"))
+  };
+  const P=document.createElement("div");P.className="ddp";P.setAttribute("role","menu");top.appendChild(P);
+  let cur=null,tm=0;
+  function open(a){
+    const k=a.getAttribute("href").slice(1),L=M[k];if(!L||!L.length){close();return}
+    clearTimeout(tm);cur=k;
+    P.innerHTML=L.map((x,i)=>x==="sep"?'<div class="sep"></div>':`<a role="menuitem" href="${x.h}" data-i="${i}">${x.html}</a>`).join("");
+    const r=a.getBoundingClientRect(),w=top.getBoundingClientRect();
+    P.style.left="0px";P.classList.add("on");
+    let left=r.left-w.left;const pw=P.offsetWidth;if(left+pw>w.width)left=Math.max(0,w.width-pw);
+    P.style.left=left+"px";
+  }
+  function close(){clearTimeout(tm);P.classList.remove("on");cur=null}
+  const later=()=>{clearTimeout(tm);tm=setTimeout(close,180)};
+  nav.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener("mouseenter",()=>open(a));a.addEventListener("mouseleave",later);
+    a.addEventListener("focus",()=>open(a));
+    a.addEventListener("click",close);
+  });
+  P.addEventListener("mouseenter",()=>clearTimeout(tm));P.addEventListener("mouseleave",later);
+  P.addEventListener("focusout",e=>{if(!P.contains(e.relatedTarget)&&!nav.contains(e.relatedTarget))later()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  P.addEventListener("click",e=>{
+    const a=e.target.closest("a[data-i]");if(!a)return;
+    const x=M[cur][+a.dataset.i];close();
+    if(!x.c&&!x.s)return;
+    setTimeout(()=>{if(x.c){const b=document.querySelector(x.c);if(b)b.click()}if(x.s){const t=document.querySelector(x.s);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}},90);
+  });
 })();
 </script>
 </body>
