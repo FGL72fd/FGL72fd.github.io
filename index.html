@@ -28,6 +28,17 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
 .lead{color:var(--mut);max-width:64ch;margin:0 0 28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style id="paginas">
+html{scroll-behavior:auto}
+body{min-height:100vh;display:flex;flex-direction:column}
+body>footer{margin-top:auto}
+section.band[hidden]{display:none!important}
+section.band.pg-in{animation:pgin .35s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.band.pg-in{animation:none}}
+.nav a[aria-current=page]{background:#fff;color:var(--gar,#8a1c2b);font-weight:600}
+.nav a[aria-current=page]:hover,.nav a[aria-current=page]:focus-visible{background:#fff;color:var(--gar,#8a1c2b)}
+</style>
 </head>
 <body>
 
@@ -49,7 +60,6 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
     <a class="brand" href="#inicio">Fernando Gervilla Linares</a>
     <nav class="nav" aria-label="Secciones">
       <a href="#inicio"><span lang="es">Inicio</span><span lang="en">Home</span></a>
-      <a href="#investigacion"><span lang="es">Investigación</span><span lang="en">Research</span></a>
       <a href="#publicaciones"><span lang="es">Publicaciones</span><span lang="en">Publications</span></a>
       <a href="#gemologia"><span lang="es">Gemología</span><span lang="en">Gemmology</span></a><a href="#meteoritos"><span lang="es">Meteoritos</span><span lang="en">Meteorites</span></a>
       <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
@@ -116,7 +126,6 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
       </div>
       </div>
       <div class="cta">
-        <a class="btn pri" href="#publicaciones"><span lang="es">Ver publicaciones</span><span lang="en">See publications</span></a>
         <a class="btn" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
       </div>
     </div>
@@ -152,7 +161,7 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none}
       <h2><span lang="es">Docencia</span><span lang="en">Teaching</span></h2>
       <div class="teach">
         <div><h3><span lang="es">Grado</span><span lang="en">Undergraduate</span></h3><p><span lang="es">Mineralogía de menas, geología de yacimientos minerales y gemología.</span><span lang="en">Ore mineralogy, geology of ore deposits and gemmology.</span></p></div>
-        <div><h3><span lang="es">Máster · Universidad de Granada</span><span lang="en">Master's · University of Granada</span></h3><p><span lang="es">Geología aplicada a los recursos minerales y energéticos.</span><span lang="en">Geology applied to mineral and energy resources.</span></p></div>
+        <div><h3><span lang="es">Máster · Universidad de Granada</span><span lang="en">Master's · University of Granada</span></h3><p><span lang="es">Geología aplicada a los recursos minerales y energéticos (<a href="https://masteres.ugr.es/georec/" target="_blank" rel="noopener">GEOREC</a>).</span><span lang="en">Geology applied to mineral and energy resources (<a href="https://masteres.ugr.es/georec/" target="_blank" rel="noopener">GEOREC</a>).</span></p></div>
         <div><h3><span lang="es">Máster · UNIA y Universidad de Huelva</span><span lang="en">Master's · UNIA and University of Huelva</span></h3><p><span lang="es">Geología y gestión ambiental de los recursos minerales.</span><span lang="en">Geology and environmental management of mineral resources.</span></p></div>
       </div>
     </div>
@@ -1022,6 +1031,37 @@ if(IM[1])document.getElementById("gnote").hidden=true;
 
 if(document.getElementById("micro"))micro();newStone();setLang(lang);
 }
+</script>
+<script>
+/* Navegación por páginas: cada apartado del menú se muestra por separado */
+(function(){
+  const PAGES={inicio:["inicio","investigacion"],publicaciones:["publicaciones"],gemologia:["gemologia","trayectoria-gem"],meteoritos:["meteoritos"],galeria:["galeria"],enlaces:["enlaces"],contacto:["contacto"]};
+  const OWNER={};for(const k in PAGES)PAGES[k].forEach(id=>OWNER[id]=k);
+  const secs=[...document.querySelectorAll("section.band[id]")];
+  let cur=null;
+  function show(hash,first){
+    const id=(hash||"").replace(/^#/,"");
+    const target=id&&document.getElementById(id);
+    let pg=OWNER[id];
+    if(!pg&&target){const s=target.closest("section.band[id]");pg=s&&OWNER[s.id]}
+    pg=pg||"inicio";
+    if(pg!==cur){
+      secs.forEach(s=>{const on=PAGES[pg].includes(s.id);s.hidden=!on;s.classList.toggle("pg-in",on&&!first)});
+      document.querySelectorAll('.nav a[href^="#"]').forEach(a=>{if(a.getAttribute("href")==="#"+pg)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+      cur=pg;
+    }
+    if(target&&id!==pg){
+      requestAnimationFrame(()=>target.scrollIntoView({behavior:first?"auto":"smooth"}));
+    }else window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",()=>show(location.hash));
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;
+    const h=a.getAttribute("href");if(h.length<2)return;
+    if(h===location.hash){e.preventDefault();show(h)}
+  });
+  show(location.hash,true);
+})();
 </script>
 </body>
 </html>
