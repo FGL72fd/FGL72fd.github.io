@@ -1097,8 +1097,7 @@ if(document.getElementById("micro"))micro();newStone();setLang(lang);
   const M={
     inicio:[it(sp("Portada","Home"),"#inicio"),it(lab("#investigacion h2"),"#investigacion"),it(lab("#docencia"),"#docencia"),it(lab("#aficion"),"#aficion")],
     publicaciones:(window.PUBT||[]).map(t=>it(sp(t[1],t[2]),"#publicaciones",{c:`#ptabs [data-t="${t[0]}"]`,s:"#ptabs"})),
-    gemologia:[it(lab("#trayectoria-gem h2"),"#trayectoria-gem"),it(lab("#gemologia h2"),"#gemologia"),"sep",
-      ...[...document.querySelectorAll("#gtab [data-p]")].filter(b=>b.dataset.p!=="g6").map(b=>it(b.innerHTML,"#gemologia",{c:`#gtab [data-p="${b.dataset.p}"]`,s:"#gtab"}))],
+    gemologia:[it(lab("#trayectoria-gem h2"),"#trayectoria-gem"),it(lab("#gemologia h2"),"#gemologia")],
     meteoritos:[...document.querySelectorAll("#mtabs [data-m]")].map(b=>it(b.innerHTML,"#meteoritos",{c:`#mtabs [data-m="${b.dataset.m}"]`,s:"#mtabs"})).concat(["sep",it(lab("#m-condrulos"),"#m-condrulos"),it(lab("#m-pistas"),"#m-pistas"),it(lab("#m-espana"),"#m-espana")]),
     galeria:[...document.querySelectorAll("#gtabs [data-g]")].map(b=>it(lab(`#gtabs [data-g="${b.dataset.g}"]`),"#galeria",{c:`#gtabs [data-g="${b.dataset.g}"]`,s:"#gtabs"})),
     enlaces:[it(lab("#divulgacion"),"#divulgacion"),it(lab("#sociedades"),"#sociedades")],
