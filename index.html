@@ -43,6 +43,7 @@ section.band.pg-in{animation:pgin .35s ease both}
 .lang button[aria-pressed=true] .flag,.lang button:hover .flag{opacity:1}
 .rsub{font-size:clamp(20px,2.2vw,26px);color:#2a2325;margin:-4px 0 12px}
 </style>
+<style id="mohsabs">.mohs{height:260px;padding-top:26px}.mohs button{padding-bottom:0;overflow:visible}.mohs button b{position:absolute;bottom:100%;left:0;right:0;text-align:center;padding-bottom:3px;font:800 15px Archivo,sans-serif;color:inherit}.mohs button.cut{border-top:3px dashed #8a1c2b;border-radius:0 0 4px 4px}.mabs{font-weight:700;color:var(--gar,#8a1c2b);margin-top:2px}.mzoom{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.mzoom button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d9cfd2;font-size:14px;font-weight:600;display:inline-flex;align-items:center}.mzoom button[aria-pressed=true]{background:#8a1c2b;color:#fff;border-color:#8a1c2b}.mohs button[data-m="9"]{box-shadow:inset 0 0 0 1px #cfc6c9}</style>
 <style id="desplegables">
 .top{position:sticky}
 .top .wrap{position:relative}
@@ -415,11 +416,14 @@ section.band.pg-in{animation:pgin .35s ease both}
     <div class="gpanel" id="g5" role="tabpanel">
       <div class="card2">
         <p style="margin:0 0 6px;color:#d8d1e2"><span lang="es">Pulsa dos minerales: verás cuál raya al otro.</span><span lang="en">Tap two minerals to see which one scratches the other.</span></p>
+        <div class="mzoom" id="mzoom"><button data-z="0"><span lang="es">Escala completa (1–10)</span><span lang="en">Full scale (1–10)</span></button><button data-z="1"><span lang="es">Ampliar del 1 al 9</span><span lang="en">Zoom in on 1 to 9</span></button></div>
         <div class="mohs" id="mohs"></div>
         <div class="mnames" id="mnames"></div>
+        <div class="mnames mabs" id="mabs"></div>
+        <p class="note2" style="margin:2px 0 0"><span lang="es">Altura de cada barra = dureza absoluta (talco = 1). Los números son el grado de Mohs.</span><span lang="en">Bar height = absolute hardness (talc = 1). The numbers are the Mohs grades.</span></p>
         <p class="verdict" id="mohsv"></p>
         <div class="refs"><span><span lang="es">Uña</span><span lang="en">Fingernail</span> <b>2,5</b></span><span><span lang="es">Moneda de cobre</span><span lang="en">Copper coin</span> <b>3</b></span><span><span lang="es">Navaja y vidrio</span><span lang="en">Knife blade and glass</span> <b>5,5</b></span><span><span lang="es">Lima de acero</span><span lang="en">Steel file</span> <b>6,5</b></span></div>
-        <p class="note2"><span lang="es">La escala es relativa: el diamante (10) es varias veces más duro que el corindón (9), aunque solo los separe un punto.</span><span lang="en">The scale is relative: diamond (10) is several times harder than corundum (9), even though only one step apart.</span></p>
+        <p class="note2"><span lang="es">La escala de Mohs solo ordena los minerales: no mide cuánto más duro es uno que otro. Del 1 al 5 los saltos reales son muy pequeños (entre talco, yeso y calcita apenas hay diferencia). Del 6 al 9 la curva se empina: el salto del cuarzo (7) al topacio (8), y sobre todo del topacio al corindón (9), supera la suma de varios niveles inferiores. El corindón es unas dos veces más duro que el topacio y cientos de veces más que el talco, y el diamante (10) es cuatro veces más duro que el corindón.</span><span lang="en">The Mohs scale only ranks minerals: it does not measure how much harder one is than another. From 1 to 5 the real steps are very small (talc, gypsum and calcite barely differ). From 6 to 9 the curve steepens: the step from quartz (7) to topaz (8), and above all from topaz to corundum (9), exceeds the sum of several lower steps. Corundum is about twice as hard as topaz and hundreds of times harder than talc, and diamond (10) is four times harder than corundum.</span></p>
       </div>
     </div>
   </div>
@@ -981,13 +985,15 @@ function drawCut(k){const L=lang,I=document.getElementById("cutimg");I.src=CUTIM
 document.getElementById("cutr").addEventListener("input",e=>drawCut(+e.target.value));
 
 /* Mohs */
-const MOHS=[["Talco","Talc","#e9e4d2","el"],["Yeso","Gypsum","#f1eee6","el"],["Calcita","Calcite","#f3e7b6","la"],["Fluorita","Fluorite","#b79be6","la"],["Apatito","Apatite","#7fc6c3","el"],["Ortosa","Orthoclase","#f0c3a2","la"],["Cuarzo","Quartz","#d7e6f0","el"],["Topacio","Topaz","#f2c45a","el"],["Corindón","Corundum","#e0505f","el"],["Diamante","Diamond","#ffffff","el"]];
+const MOHS=[["Talco","Talc","#e9e4d2","el",1],["Yeso","Gypsum","#f1eee6","el",2],["Calcita","Calcite","#f3e7b6","la",14],["Fluorita","Fluorite","#b79be6","la",21],["Apatito","Apatite","#7fc6c3","el",48],["Ortosa","Orthoclase","#f0c3a2","la",72],["Cuarzo","Quartz","#d7e6f0","el",100],["Topacio","Topaz","#f2c45a","el",200],["Corindón","Corundum","#e0505f","el",400],["Diamante","Diamond","#ffffff","el",1600]];
+let mZoom=false;
 let mSel=[];
-function renderMohs(){const L=lang==="es"?0:1;document.getElementById("mohs").innerHTML=MOHS.map((m,i)=>`<button style="height:${18+i*8.6}%;background:${m[2]}" data-m="${i}" aria-pressed="${mSel.includes(i)}" aria-label="${m[L]} ${i+1}">${i+1}</button>`).join("");document.getElementById("mnames").innerHTML=MOHS.map(m=>`<span>${m[L]}</span>`).join("");mohsText()}
+function renderMohs(){const L=lang==="es"?0:1,top=mZoom?400:1600;document.getElementById("mohs").innerHTML=MOHS.map((m,i)=>{const h=Math.max(1.2,Math.min(100,m[4]/top*100));return `<button class="${m[4]>top?"cut":""}" style="height:${h}%;background:${m[2]}" data-m="${i}" aria-pressed="${mSel.includes(i)}" aria-label="${m[L]} ${i+1}"><b>${i+1}</b></button>`}).join("");document.getElementById("mnames").innerHTML=MOHS.map(m=>`<span>${m[L]}</span>`).join("");document.getElementById("mabs").innerHTML=MOHS.map(m=>`<span>${m[4].toLocaleString(L?"en":"es")}</span>`).join("");document.querySelectorAll("#mzoom [data-z]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.z==="1")===mZoom));mohsText()}
 function mohsText(){const v=document.getElementById("mohsv"),L=lang==="es"?0:1;if(!mSel.length){v.textContent="";return}
  if(mSel.length===1){const i=mSel[0];v.textContent=L?`${MOHS[i][1]} (${i+1}): now pick another mineral.`:`${MOHS[i][0]} (${i+1}): ahora elige otro mineral.`;return}
  const [a,c]=mSel,hi=Math.max(a,c),lo=Math.min(a,c),A=(m,cap)=>{const art=m[3];return (cap?art[0].toUpperCase()+art.slice(1):art)+" "+m[0].toLowerCase()},AL=m=>(m[3]==="el"?"al ":"a la ")+m[0].toLowerCase();
- v.textContent=L?`${MOHS[hi][1]} (${hi+1}) scratches ${MOHS[lo][1].toLowerCase()} (${lo+1}), but not the other way round.`:`${A(MOHS[hi],1)} (${hi+1}) raya ${AL(MOHS[lo])} (${lo+1}), pero no al revés.`}
+ const r=MOHS[hi][4]/MOHS[lo][4],R=(r<10?r.toLocaleString(L?"en":"es",{maximumFractionDigits:1}):Math.round(r).toLocaleString(L?"en":"es"));v.textContent=a===c?"":L?`${MOHS[hi][1]} (${hi+1}) scratches ${MOHS[lo][1].toLowerCase()} (${lo+1}), but not the other way round. In absolute hardness it is about ${R} times harder.`:`${A(MOHS[hi],1)} (${hi+1}) raya ${AL(MOHS[lo])} (${lo+1}), pero no al revés. En dureza absoluta es unas ${R} veces más ${MOHS[hi][3]==="la"?"dura":"duro"}.`}
+document.getElementById("mzoom").addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;mZoom=b.dataset.z==="1";renderMohs()});
 document.getElementById("mohs").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const i=+b.dataset.m;if(mSel.length>=2)mSel=[];if(!mSel.includes(i))mSel.push(i);renderMohs()});
 
 /* Pestañas */
