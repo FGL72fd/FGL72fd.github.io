@@ -408,7 +408,6 @@ section.band.pg-in{animation:pgin .35s ease both}
           <div class="steps"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
           <h3 id="cutt" style="margin-top:14px"></h3>
           <p id="cutp" style="margin:0 0 12px;color:#d8d1e2"></p>
-          <div class="cnt" id="cutn"></div>
         </div>
       </div>
     </div>
@@ -981,7 +980,7 @@ const CUT=[
  {t:T2("5. Facetas estrella","5. Star facets"),p:T2("Adición a la corona de las facetas triangulares (estrella, rojo).","The triangular facets (star, red) are added to the crown."),n:"g)"},
  {t:T2("6. Facetas del filetín","6. Girdle facets"),p:T2("Pulimento de las facetas superiores e inferiores del filetín (amarillo).","Polishing of the upper and lower girdle facets (yellow)."),n:"h, i)"},
  {t:T2("7. Vista de perfil","7. Profile view"),p:T2("El brillante terminado, visto de perfil.","The finished brilliant, seen in profile."),n:"j)"}];
-function drawCut(k){const L=lang,I=document.getElementById("cutimg");I.src=CUTIMG[k];I.alt=CUT[k].t[L];document.getElementById("cutt").textContent=CUT[k].t[L];document.getElementById("cutp").textContent=CUT[k].p[L];document.getElementById("cutn").textContent=CUT[k].n}
+function drawCut(k){const L=lang,I=document.getElementById("cutimg");I.src=CUTIMG[k];I.alt=CUT[k].t[L];document.getElementById("cutt").textContent=CUT[k].t[L];document.getElementById("cutp").textContent=CUT[k].p[L]}
 document.getElementById("cutr").addEventListener("input",e=>drawCut(+e.target.value));
 
 /* Mohs */
