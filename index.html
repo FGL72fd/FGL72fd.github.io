@@ -43,7 +43,7 @@ section.band.pg-in{animation:pgin .35s ease both}
 .lang button[aria-pressed=true] .flag,.lang button:hover .flag{opacity:1}
 .rsub{font-size:clamp(20px,2.2vw,26px);color:#2a2325;margin:-4px 0 12px}
 </style>
-<style id="mohsabs">.msec img.fit{object-fit:contain}.mscale{position:absolute;top:calc(5.8% + 10px);right:12px;width:14.2857%;color:#fff;font:700 12px/1 Archivo,sans-serif;text-align:center;text-shadow:0 1px 2px #000}.mscale i{display:block;height:4px;background:#fff;box-shadow:0 0 3px #000;margin-bottom:4px}.mscale[hidden]{display:none}.msub{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.msub button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d9cfd2;font-size:14px;font-weight:600;display:inline-flex;align-items:center}.msub button[aria-pressed=true]{background:#8a1c2b;color:#fff;border-color:#8a1c2b}.mmet{border-top:1px solid #eadfe2;padding-top:10px}.mmet h4{margin:4px 0 0;font-size:18px}.labset{margin:0 0 12px}#lab:not([data-set=red]) .l-red,#lab:not([data-set=blue]) .l-blue,#lab:not([data-set=green]) .l-green,#lab:not([data-set=yellow]) .l-yellow{display:none}.mohs{height:260px;padding-top:26px}.mohs button{padding-bottom:0;overflow:visible}.mohs button b{position:absolute;bottom:100%;left:0;right:0;text-align:center;padding-bottom:3px;font:800 15px Archivo,sans-serif;color:inherit}.mohs button.cut{border-top:3px dashed #8a1c2b;border-radius:0 0 4px 4px}.mabs{font-weight:700;color:var(--gar,#8a1c2b);margin-top:2px}.mzoom{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.mzoom button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d9cfd2;font-size:14px;font-weight:600;display:inline-flex;align-items:center}.mzoom button[aria-pressed=true]{background:#8a1c2b;color:#fff;border-color:#8a1c2b}.mohs button[data-m="9"]{box-shadow:inset 0 0 0 1px #cfc6c9}</style>
+<style id="mohsabs">.mpane{display:none}.mpane.on{display:block}.msec img.fit{object-fit:contain}.mscale{position:absolute;top:calc(5.8% + 10px);right:12px;width:14.2857%;color:#fff;font:700 12px/1 Archivo,sans-serif;text-align:center;text-shadow:0 1px 2px #000}.mscale i{display:block;height:4px;background:#fff;box-shadow:0 0 3px #000;margin-bottom:4px}.mscale[hidden]{display:none}.msub{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.msub button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d9cfd2;font-size:14px;font-weight:600;display:inline-flex;align-items:center}.msub button[aria-pressed=true]{background:#8a1c2b;color:#fff;border-color:#8a1c2b}.mmet{border-top:1px solid #eadfe2;padding-top:10px}.mmet h4{margin:4px 0 0;font-size:18px}.labset{margin:0 0 12px}#lab:not([data-set=red]) .l-red,#lab:not([data-set=blue]) .l-blue,#lab:not([data-set=green]) .l-green,#lab:not([data-set=yellow]) .l-yellow{display:none}.mohs{height:260px;padding-top:26px}.mohs button{padding-bottom:0;overflow:visible}.mohs button b{position:absolute;bottom:100%;left:0;right:0;text-align:center;padding-bottom:3px;font:800 15px Archivo,sans-serif;color:inherit}.mohs button.cut{border-top:3px dashed #8a1c2b;border-radius:0 0 4px 4px}.mabs{font-weight:700;color:var(--gar,#8a1c2b);margin-top:2px}.mzoom{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.mzoom button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d9cfd2;font-size:14px;font-weight:600;display:inline-flex;align-items:center}.mzoom button[aria-pressed=true]{background:#8a1c2b;color:#fff;border-color:#8a1c2b}.mohs button[data-m="9"]{box-shadow:inset 0 0 0 1px #cfc6c9}</style>
 <style id="desplegables">
 .top{position:sticky}
 .top .wrap{position:relative}
@@ -486,6 +486,11 @@ section.band.pg-in{animation:pgin .35s ease both}
   <div class="wrap">
     <h2><span lang="es">Meteoritos</span><span lang="en">Meteorites</span></h2>
     <p class="lead"><span lang="es">Fragmentos de asteroides, y unos pocos de la Luna y de Marte, que atraviesan la atmósfera y llegan al suelo. Son las rocas más antiguas que podemos tocar y guardan la historia de cómo se formaron los planetas.</span><span lang="en">Fragments of asteroids, and a few from the Moon and Mars, that survive the trip through the atmosphere. They are the oldest rocks we can touch and record how the planets formed.</span></p>
+    <div class="gtab" role="tablist" id="mpt" style="margin-bottom:14px">
+      <button role="tab" data-mp="tipos" aria-selected="true"><span lang="es">Tipos de meteoritos</span><span lang="en">Types of meteorites</span></button>
+      <button role="tab" data-mp="campo" aria-selected="false"><span lang="es">¿Has encontrado un meteorito? · Caídos en España</span><span lang="en">Found a meteorite? · Falls in Spain</span></button>
+    </div>
+    <div class="mpane on" id="mp-tipos">
     <div class="mtabs" role="tablist" id="mtabs">
       <button role="tab" data-m="cond" aria-selected="true"><span lang="es">Condritas</span><span lang="en">Chondrites</span></button>
       <button role="tab" data-m="acon" aria-selected="false"><span lang="es">Acondritas</span><span lang="en">Achondrites</span></button>
@@ -500,6 +505,8 @@ section.band.pg-in{animation:pgin .35s ease both}
       <div id="minfo"></div>
     </div>
 
+    </div>
+    <div class="mpane" id="mp-campo">
     <div class="mcols">
       <div>
         <h3 id="m-pistas"><span lang="es">¿Has encontrado un meteorito? Seis pistas</span><span lang="en">Found a meteorite? Six clues</span></h3>
@@ -533,6 +540,7 @@ section.band.pg-in{animation:pgin .35s ease both}
       </div>
     </div>
     <p class="msrc"><span lang="es">Fuentes: Museo Nacional de Ciencias Naturales; Llorca et al. (2005), <i>Meteoritics &amp; Planetary Science</i>; American Museum of Natural History.</span><span lang="en">Sources: National Museum of Natural Sciences (Madrid); Llorca et al. (2005), <i>Meteoritics &amp; Planetary Science</i>; American Museum of Natural History.</span></p>
+    </div>
   </div>
 </section>
 
@@ -1122,6 +1130,9 @@ function renderMeteo(){
   document.getElementById("minfo").innerHTML=`<h3>${t[0]}</h3><p class="sub">${t[1]}</p><p>${t[2]}</p><dl>${t[3].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`+(mcur==="acon"?aconHTML():"");
 }
 document.getElementById("mimg").addEventListener("error",e=>{e.target.dataset.err=mcur;renderMeteo()});
+function mpShow(p){document.querySelectorAll("#mpt [data-mp]").forEach(x=>x.setAttribute("aria-selected",x.dataset.mp===p));document.querySelectorAll("#meteoritos .mpane").forEach(x=>x.classList.toggle("on",x.id==="mp-"+p))}
+document.getElementById("mpt").addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(b)mpShow(b.dataset.mp)});
+document.getElementById("mtabs").addEventListener("click",()=>mpShow("tipos"));
 document.getElementById("mtabs").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mcur=b.dataset.m;renderMeteo()});
 document.getElementById("mtabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const B=[...document.querySelectorAll("#mtabs [data-m]")];let i=B.findIndex(b=>b.dataset.m===mcur);i=(i+(e.key==="ArrowRight"?1:-1)+B.length)%B.length;mcur=B[i].dataset.m;renderMeteo();B[i].focus()});
 document.getElementById("etch").addEventListener("input",e=>{if(mcur==="fe")document.getElementById("msvg").innerHTML=msvgFor("fe",+e.target.value)});
@@ -1195,7 +1206,7 @@ if(document.getElementById("micro"))micro();newStone();setLang(lang);
   const M={
     publicaciones:(window.PUBT||[]).map(t=>it(sp(t[1],t[2]),"#publicaciones",{c:`#ptabs [data-t="${t[0]}"]`,s:"#ptabs"})),
     gemologia:[it(lab("#trayectoria-gem h2"),"#trayectoria-gem"),it(lab("#gemologia h2"),"#gemologia")],
-    meteoritos:[...document.querySelectorAll("#mtabs [data-m]")].map(b=>it(b.innerHTML,"#meteoritos",{c:`#mtabs [data-m="${b.dataset.m}"]`,s:"#mtabs"})).concat(["sep",it(lab("#m-pistas"),"#m-pistas"),it(lab("#m-espana"),"#m-espana")]),
+    meteoritos:[...document.querySelectorAll("#mtabs [data-m]")].map(b=>it(b.innerHTML,"#meteoritos",{c:`#mtabs [data-m="${b.dataset.m}"]`,s:"#mtabs"})).concat(["sep",it(lab("#m-pistas"),"#meteoritos",{c:'#mpt [data-mp="campo"]',s:"#m-pistas"}),it(lab("#m-espana"),"#meteoritos",{c:'#mpt [data-mp="campo"]',s:"#m-espana"})]),
     galeria:[...document.querySelectorAll("#gtabs [data-g]")].map(b=>it(lab(`#gtabs [data-g="${b.dataset.g}"]`),"#galeria",{c:`#gtabs [data-g="${b.dataset.g}"]`,s:"#gtabs"})),
     enlaces:[it(lab("#divulgacion"),"#divulgacion"),it(lab("#sociedades"),"#sociedades")],
     contacto:[...document.querySelectorAll("#contacto .cbox .k")].map(k=>it(k.innerHTML,"#contacto"))
