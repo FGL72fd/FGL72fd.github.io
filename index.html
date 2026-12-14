@@ -52,7 +52,7 @@ section.band.pg-in{animation:pgin .35s ease both}
 .ddp a{display:block;padding:8px 12px;border-radius:8px;color:#2a2325;text-decoration:none;font-size:15px;line-height:1.3}
 .ddp a:hover,.ddp a:focus-visible{background:#f6eef0;color:var(--gar,#8a1c2b);outline:none}
 .ddp .sep{height:1px;background:#eee3e5;margin:6px 8px}
-#docencia,#aficion,#m-condrulos,#m-pistas,#m-espana,#divulgacion,#sociedades,#ptabs,#gtab,#mtabs,#gtabs,section.band{scroll-margin-top:84px}
+#docencia,#aficion,#m-pistas,#m-espana,#divulgacion,#sociedades,#ptabs,#gtab,#mtabs,#gtabs,section.band{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){.ddp{transition:none}}
 </style>
 </head>
@@ -498,12 +498,6 @@ section.band.pg-in{animation:pgin .35s ease both}
         <div class="etch" id="etchw" hidden><label for="etch"><span lang="es">Desliza para atacar el corte con ácido nítrico diluido y revelar la estructura</span><span lang="en">Slide to etch the slice with dilute nitric acid and reveal the structure</span></label><input type="range" id="etch" min="0" max="100" value="0"></div>
       </div>
       <div id="minfo"></div>
-    </div>
-
-    <div class="mgal">
-      <h3 id="m-condrulos"><span lang="es">Cóndrulos al microscopio</span><span lang="en">Chondrules under the microscope</span></h3>
-      <p class="lead" style="margin:6px 0 0"><span lang="es">Láminas delgadas de condritas vistas con luz polarizada y nícoles cruzados. Los cóndrulos son gotas de silicato fundido que cristalizaron en segundos, flotando en la nebulosa solar hace unos 4.567 millones de años.</span><span lang="en">Thin sections of chondrites under crossed polarised light. Chondrules are droplets of molten silicate that crystallised within seconds while floating in the solar nebula about 4,567 million years ago.</span></p>
-      <div class="gl" id="mgl"></div>
     </div>
 
     <div class="mcols">
@@ -1074,13 +1068,6 @@ document.getElementById("lbn").addEventListener("click",()=>lbShow(lbI+1));
 document.getElementById("lb").addEventListener("click",e=>{if(e.target.id==="lb")lbClose()});
 document.addEventListener("keydown",e=>{if(document.getElementById("lb").hidden)return;if(e.key==="Escape")lbClose();if(e.key==="ArrowRight")lbShow(lbI+1);if(e.key==="ArrowLeft")lbShow(lbI-1)});
 /* Meteoritos */
-const MCON=[
- {n:"condrulo-1.jpg",k:"METEOR-12 · 10×",es:"Cóndrulo de piroxeno radial: fibras en abanico que crecen desde un punto del borde.",en:"Radial pyroxene chondrule: fibres fanning out from a point on the rim."},
- {n:"condrulo-2.jpg",k:"M-3 · 3,2×",es:"Cóndrulo de olivino barrado, con varios dominios de barras, entre cóndrulos porfídicos.",en:"Barred olivine chondrule with several bar domains, among porphyritic chondrules."},
- {n:"condrulo-3.jpg",k:"M-3 · 3,2×",es:"Cóndrulo granular de olivino rodeado de cóndrulos y fragmentos más pequeños.",en:"Granular olivine chondrule surrounded by smaller chondrules and fragments."},
- {n:"condrulo-4.jpg",k:"M-3 · 10×",es:"Cóndrulo porfídico con grandes fenocristales de olivino y piroxeno.",en:"Porphyritic chondrule with large olivine and pyroxene phenocrysts."},
- {n:"condrulo-5.jpg",k:"METEOR-1 · 10×",es:"Cóndrulo de olivino barrado junto a un cóndrulo porfídico de olivino.",en:"Barred olivine chondrule next to a porphyritic olivine chondrule."}
-];
 const MTYPES={
  cond:{es:["Condritas","Alrededor del 86 % de las caídas observadas","Rocas que nunca llegaron a fundirse: son el polvo original del sistema solar, apenas modificado. Las forman cóndrulos, gotitas de silicato solidificadas en segundos, unidas por una matriz fina con granos de metal y sulfuro.",[["Minerales","olivino, piroxeno, Fe-Ni metálico, troilita"],["Procedencia","asteroides no diferenciados"],["Edad","≈ 4.567 millones de años"],["Ejemplos","Allende (CV3), Molina de Segura (H5)"]]],
        en:["Chondrites","About 86 % of observed falls","Rocks that never melted: the original dust of the solar system, barely changed. They are made of chondrules, silicate droplets that solidified within seconds, held in a fine matrix with metal and sulfide grains.",[["Minerals","olivine, pyroxene, Fe-Ni metal, troilite"],["Source","undifferentiated asteroids"],["Age","≈ 4,567 million years"],["Examples","Allende (CV3), Molina de Segura (H5)"]]]},
@@ -1127,13 +1114,11 @@ function renderMeteo(){
   svg.setAttribute("aria-label",t[0]);
   ew.hidden=mcur!=="fe";
   document.getElementById("minfo").innerHTML=`<h3>${t[0]}</h3><p class="sub">${t[1]}</p><p>${t[2]}</p><dl>${t[3].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
-  document.getElementById("mgl").innerHTML=MCON.map((x,i)=>`<figure style="margin:0"><button data-mi="${i}" aria-label="${esc(x[lang])}"><img src="fotos/meteoritos/min/${x.n}" alt="" loading="lazy" width="320" height="212"></button><figcaption><b>${lang==="en"?x.k.replace(",","."):x.k}</b>${esc(x[lang])}</figcaption></figure>`).join("");
 }
 document.getElementById("mimg").addEventListener("error",e=>{e.target.dataset.err=mcur;renderMeteo()});
 document.getElementById("mtabs").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mcur=b.dataset.m;renderMeteo()});
 document.getElementById("mtabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const B=[...document.querySelectorAll("#mtabs [data-m]")];let i=B.findIndex(b=>b.dataset.m===mcur);i=(i+(e.key==="ArrowRight"?1:-1)+B.length)%B.length;mcur=B[i].dataset.m;renderMeteo();B[i].focus()});
 document.getElementById("etch").addEventListener("input",e=>{if(mcur==="fe")document.getElementById("msvg").innerHTML=msvgFor("fe",+e.target.value)});
-document.getElementById("mgl").addEventListener("click",e=>{const b=e.target.closest("[data-mi]");if(!b)return;lbL=MCON.map(x=>({n:x.n,es:x.k+" — "+x.es,en:x.k.replace(",",".")+" — "+x.en}));lbP="fotos/meteoritos/";lbShow(+b.dataset.mi)});
 
 function micro(){
   let s=20241989;const r=()=>(s=s*16807%2147483647)/2147483647;
@@ -1204,7 +1189,7 @@ if(document.getElementById("micro"))micro();newStone();setLang(lang);
   const M={
     publicaciones:(window.PUBT||[]).map(t=>it(sp(t[1],t[2]),"#publicaciones",{c:`#ptabs [data-t="${t[0]}"]`,s:"#ptabs"})),
     gemologia:[it(lab("#trayectoria-gem h2"),"#trayectoria-gem"),it(lab("#gemologia h2"),"#gemologia")],
-    meteoritos:[...document.querySelectorAll("#mtabs [data-m]")].map(b=>it(b.innerHTML,"#meteoritos",{c:`#mtabs [data-m="${b.dataset.m}"]`,s:"#mtabs"})).concat(["sep",it(lab("#m-condrulos"),"#m-condrulos"),it(lab("#m-pistas"),"#m-pistas"),it(lab("#m-espana"),"#m-espana")]),
+    meteoritos:[...document.querySelectorAll("#mtabs [data-m]")].map(b=>it(b.innerHTML,"#meteoritos",{c:`#mtabs [data-m="${b.dataset.m}"]`,s:"#mtabs"})).concat(["sep",it(lab("#m-pistas"),"#m-pistas"),it(lab("#m-espana"),"#m-espana")]),
     galeria:[...document.querySelectorAll("#gtabs [data-g]")].map(b=>it(lab(`#gtabs [data-g="${b.dataset.g}"]`),"#galeria",{c:`#gtabs [data-g="${b.dataset.g}"]`,s:"#gtabs"})),
     enlaces:[it(lab("#divulgacion"),"#divulgacion"),it(lab("#sociedades"),"#sociedades")],
     contacto:[...document.querySelectorAll("#contacto .cbox .k")].map(k=>it(k.innerHTML,"#contacto"))
