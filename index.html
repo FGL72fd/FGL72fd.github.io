@@ -1238,6 +1238,8 @@ if(document.getElementById("micro"))micro();newStone();setLang(lang);
     setTimeout(()=>{if(x.c){const b=document.querySelector(x.c);if(b)b.click()}if(x.s){const t=document.querySelector(x.s);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}},90);
   });
 })();
+
+if(new URLSearchParams(location.search).get("ver")==="nwa"){setTimeout(()=>{const b=document.querySelector('#mtabs [data-m="acon"]');if(b)b.click()},50)}
 </script>
 </body>
 </html>
