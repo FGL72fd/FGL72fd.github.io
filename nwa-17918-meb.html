@@ -61,7 +61,7 @@ const P=[["meb-1",BSE,"1,59 mm",{es:"zona con abundantes fragmentos de plagiocla
 ["meb-4",MAP,"1 mm",{es:"exsoluciones lamelares de clinopiroxeno en ortopiroxeno, con plagioclasa, cromita y sílice",en:"clinopyroxene exsolution lamellae in orthopyroxene, with plagioclase, chromite and silica"}],
 ["meb-5",MAP,"375 µm",{es:"fractura tapizada de calcita, con ilmenita, merrillita, barita, piroxenos, plagioclasa y sílice. Se observan exsoluciones lamelares de clinopiroxeno en ortopiroxeno, así como intercrecimientos lamelares de plagioclasa cálcica y sílice, con algunas inclusiones de merrillita",en:"fracture lined with calcite, with ilmenite, merrillite, baryte, pyroxenes, plagioclase and silica. Clinopyroxene exsolution lamellae in orthopyroxene can be seen, as well as lamellar intergrowths of calcic plagioclase and silica with some merrillite inclusions"}]];
 let L=new URLSearchParams(location.search).get("lang")==="en"?"en":"es",cur=0;
-const cap=(p)=>{const w=L==="en"?p[2].replace(",","."):p[2];return `<b>NWA 17918</b> · ${p[3][L]} · ${p[1][L]}${w?(L==="es"?" · anchura ≈ ":" · width ≈ ")+w:""}`};
+const cap=(p)=>{const w=L==="en"?p[2].replace(",","."):p[2];return `<b>NWA 17918</b> · ${p[3][L]} · ${p[1][L]}${w?(L==="es"?" · anchura de la imagen ≈ ":" · image width ≈ ")+w:""}`};
 function render(){document.documentElement.lang=L;document.documentElement.dataset.lang=L;document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
 document.getElementById("grid").innerHTML=P.map((p,i)=>`<figure><button data-i="${i}"><img loading="lazy" src="${D}min/${p[0]}.jpg" alt="NWA 17918, ${p[1][L]}"></button><figcaption>${cap(p)}</figcaption></figure>`).join("")}
 const lb=document.getElementById("lb");

@@ -56,7 +56,7 @@ const D="fotos/meteoritos/nwa-17918/";
 const XN={es:"luz transmitida (polarizadores cruzados)",en:"transmitted light (crossed polarisers)"},PN={es:"luz transmitida (un solo polarizador)",en:"transmitted light (single polariser)"},RL={es:"luz reflejada",en:"reflected light"};
 const P=[];
 let L=new URLSearchParams(location.search).get("lang")==="en"?"en":"es",cur=0;
-const cap=(p)=>{const w=L==="en"?p[3].replace(",","."):p[3],m=L==="en"?p[1].replace(",","."):p[1];return `<b>Jikharra 001</b> · ${p[4]?p[4][L]:m} · ${p[2][L]}${p[5]?p[5][L]:""} · ${L==="es"?"anchura ≈ ":"width ≈ "}${w} mm`};
+const cap=(p)=>{const w=L==="en"?p[3].replace(",","."):p[3],m=L==="en"?p[1].replace(",","."):p[1];return `<b>Jikharra 001</b> · ${p[4]?p[4][L]:m} · ${p[2][L]}${p[5]?p[5][L]:""} · ${L==="es"?"anchura de la imagen ≈ ":"image width ≈ "}${w} mm`};
 function render(){document.documentElement.lang=L;document.documentElement.dataset.lang=L;document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
 document.getElementById("grid").innerHTML=P.map((p,i)=>`<figure><button data-i="${i}"><img loading="lazy" src="${D}min/${p[0]}.jpg" alt="Jikharra 001, ${p[1]}, ${p[2][L]}"></button><figcaption>${cap(p)}</figcaption></figure>`).join("")}
 const lb=document.getElementById("lb");
