@@ -54,12 +54,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;paddin
 <script>
 const D="fotos/meteoritos/jikharra-001/";
 const XN={es:"luz transmitida (polarizadores cruzados)",en:"transmitted light (crossed polarisers)"},PN={es:"luz transmitida (un solo polarizador)",en:"transmitted light (single polariser)"},RL={es:"luz reflejada",en:"reflected light"};
-const P=[["pl-2","",XN,"1,25 mm",{es:"agregados granulares de pigeonita separados por bandas de plagioclasa",en:"granular pigeonite aggregates separated by plagioclase bands"}],
-["pl-3","",XN,"1,25 mm",{es:"agregados granulares de pigeonita, plagioclasa y vidrio",en:"granular pigeonite aggregates, plagioclase and glass"}],
-["pl-4","",XN,"1,25 mm",{es:"agregado radial de plagioclasa y vidrio rodeado de pigeonita",en:"radial aggregate of plagioclase and glass surrounded by pigeonite"}],
-["pl-5","",XN,"1,25 mm",{es:"vidrio rico en plagioclasa entre agregados de pigeonita",en:"plagioclase-rich glass between pigeonite aggregates"}],
-["pl-6","",XN,"625 µm",{es:"cristales aciculares de plagioclasa entre pigeonita",en:"acicular plagioclase crystals among pigeonite"}],
-["pl-1","",XN,"625 µm",{es:"cristales tabulares a fibrosos de plagioclasa junto a agregados de pigeonita",en:"tabular to fibrous plagioclase crystals next to pigeonite aggregates"}]];
+const P=[["pl-2","",XN,"1,2 mm",{es:"agregados granulares de pigeonita separados por bandas de plagioclasa",en:"granular pigeonite aggregates separated by plagioclase bands"}],
+["pl-3","",XN,"1,2 mm",{es:"agregados granulares de pigeonita, plagioclasa y vidrio",en:"granular pigeonite aggregates, plagioclase and glass"}],
+["pl-4","",XN,"1,2 mm",{es:"agregado radial de plagioclasa y vidrio rodeado de pigeonita",en:"radial aggregate of plagioclase and glass surrounded by pigeonite"}],
+["pl-5","",XN,"1,2 mm",{es:"vidrio rico en plagioclasa entre agregados de pigeonita",en:"plagioclase-rich glass between pigeonite aggregates"}],
+["pl-6","",XN,"0,6 mm",{es:"cristales aciculares de plagioclasa entre pigeonita",en:"acicular plagioclase crystals among pigeonite"}],
+["pl-1","",XN,"0,6 mm",{es:"cristales tabulares a fibrosos de plagioclasa junto a agregados de pigeonita",en:"tabular to fibrous plagioclase crystals next to pigeonite aggregates"}]];
 let L=new URLSearchParams(location.search).get("lang")==="en"?"en":"es",cur=0;
 const cap=(p)=>{const w=L==="en"?p[3].replace(",","."):p[3],m=L==="en"?p[1].replace(",","."):p[1];return `<b>Jikharra 001</b> · ${p[4]?p[4][L]:m} · ${p[2][L]}${p[5]?p[5][L]:""} · ${L==="es"?"anchura de la imagen ≈ ":"image width ≈ "}${w}`};
 function render(){document.documentElement.lang=L;document.documentElement.dataset.lang=L;document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
