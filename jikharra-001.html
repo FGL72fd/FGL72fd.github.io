@@ -45,20 +45,25 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;paddin
 <main class="wrap">
   <h1>Jikharra 001</h1>
   <p class="sub"><span lang="es">Eucrita</span><span lang="en">Eucrite</span></p>
-  <p class="intro"><span lang="es">Lámina delgada de la eucrita Jikharra 001 vista al microscopio de polarización.</span><span lang="en">Thin section of the eucrite Jikharra 001 under the polarising microscope.</span></p>
-  <p class="note"><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+  <p class="intro"><span lang="es">Lámina delgada de la eucrita Jikharra 001 vista al microscopio de polarización, con luz transmitida. Pulsa una foto para verla a tamaño completo.</span><span lang="en">Thin section of the eucrite Jikharra 001 under the polarising microscope, in transmitted light. Click a photo to see it full size.</span></p>
+  <p class="note"><span lang="es">Fotos: F. Gervilla.<br>Abreviaturas: Pgt, pigeonita; Pl, plagioclasa; Vd, vidrio.</span><span lang="en">Photos: F. Gervilla.<br>Abbreviations: Pgt, pigeonite; Pl, plagioclase; Vd, glass.</span></p>
   <div class="grid" id="grid"></div>
 </main>
 <footer><div class="wrap"><a id="back" href="index.html?ver=jik#meteoritos" style="color:var(--gar);font-weight:600"><span lang="es">← Volver a Jikharra 001</span><span lang="en">← Back to Jikharra 001</span></a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Cerrar">×</button><button class="pv" aria-label="Anterior">‹</button><img alt=""><p></p><button class="nx" aria-label="Siguiente">›</button></div>
 <script>
-const D="fotos/meteoritos/nwa-17918/";
+const D="fotos/meteoritos/jikharra-001/";
 const XN={es:"luz transmitida (polarizadores cruzados)",en:"transmitted light (crossed polarisers)"},PN={es:"luz transmitida (un solo polarizador)",en:"transmitted light (single polariser)"},RL={es:"luz reflejada",en:"reflected light"};
-const P=[];
+const P=[["pl-1","",XN,"625 µm",{es:"cristales tabulares a fibrosos de plagioclasa junto a agregados de pigeonita",en:"tabular to fibrous plagioclase crystals next to pigeonite aggregates"}],
+["pl-2","",XN,"1,25 mm",{es:"agregados granulares de pigeonita separados por bandas de plagioclasa",en:"granular pigeonite aggregates separated by plagioclase bands"}],
+["pl-3","",XN,"1,25 mm",{es:"agregados granulares de pigeonita, plagioclasa y vidrio",en:"granular pigeonite aggregates, plagioclase and glass"}],
+["pl-4","",XN,"1,25 mm",{es:"agregado radial de plagioclasa y vidrio rodeado de pigeonita",en:"radial aggregate of plagioclase and glass surrounded by pigeonite"}],
+["pl-5","",XN,"1,25 mm",{es:"vidrio rico en plagioclasa entre agregados de pigeonita",en:"plagioclase-rich glass between pigeonite aggregates"}],
+["pl-6","",XN,"625 µm",{es:"cristales aciculares de plagioclasa entre pigeonita",en:"acicular plagioclase crystals among pigeonite"}]];
 let L=new URLSearchParams(location.search).get("lang")==="en"?"en":"es",cur=0;
-const cap=(p)=>{const w=L==="en"?p[3].replace(",","."):p[3],m=L==="en"?p[1].replace(",","."):p[1];return `<b>Jikharra 001</b> · ${p[4]?p[4][L]:m} · ${p[2][L]}${p[5]?p[5][L]:""} · ${L==="es"?"anchura de la imagen ≈ ":"image width ≈ "}${w} mm`};
+const cap=(p)=>{const w=L==="en"?p[3].replace(",","."):p[3],m=L==="en"?p[1].replace(",","."):p[1];return `<b>Jikharra 001</b> · ${p[4]?p[4][L]:m} · ${p[2][L]}${p[5]?p[5][L]:""} · ${L==="es"?"anchura de la imagen ≈ ":"image width ≈ "}${w}`};
 function render(){document.documentElement.lang=L;document.documentElement.dataset.lang=L;document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
-document.getElementById("grid").innerHTML=P.map((p,i)=>`<figure><button data-i="${i}"><img loading="lazy" src="${D}min/${p[0]}.jpg" alt="Jikharra 001, ${p[1]}, ${p[2][L]}"></button><figcaption>${cap(p)}</figcaption></figure>`).join("")}
+document.getElementById("grid").innerHTML=P.map((p,i)=>`<figure><button data-i="${i}"><img loading="lazy" src="${D}min/${p[0]}.jpg" alt="Jikharra 001, ${p[2][L]}"></button><figcaption>${cap(p)}</figcaption></figure>`).join("")}
 const lb=document.getElementById("lb");
 function show(i){cur=(i+P.length)%P.length;const p=P[cur];lb.querySelector("img").src=D+p[0]+".jpg";lb.querySelector("p").innerHTML=cap(p);lb.classList.add("on")}
 document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)show(+b.dataset.i)});
