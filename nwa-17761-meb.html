@@ -45,8 +45,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;paddin
 <main class="wrap">
   <h1>NWA 17761</h1>
   <p class="sub"><span lang="es">Condrita ordinaria L3 S2 W1</span><span lang="en">Ordinary chondrite L3 S2 W1</span></p>
-  <p class="intro"><span lang="es">Lámina delgada de la condrita NWA 17761 vista al microscopio electrónico de barrido.</span><span lang="en">Thin section of the chondrite NWA 17761 under the scanning electron microscope.</span></p>
-  <p class="note"><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+  <p class="intro"><span lang="es">Lámina delgada de la condrita NWA 17761 vista al microscopio electrónico de barrido. Pulsa una foto para verla a tamaño completo.</span><span lang="en">Thin section of the chondrite NWA 17761 under the scanning electron microscope. Click a photo to see it full size.</span></p>
+  <p class="note"><span lang="es">Fotos: F. Gervilla.</span><span lang="en">Photos: F. Gervilla.</span></p>
   <div class="grid" id="grid"></div>
 </main>
 <footer><div class="wrap"><a id="back" href="index.html?ver=n17761#meteoritos" style="color:var(--gar);font-weight:600"><span lang="es">← Volver a NWA 17761</span><span lang="en">← Back to NWA 17761</span></a></div></footer>
@@ -54,7 +54,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;paddin
 <script>
 const D="fotos/meteoritos/nwa-17761/meb/";
 const BSE={es:"imagen de electrones retrodispersados",en:"backscattered-electron image"},MAP={es:"mapa de composición química en falso color superpuesto a una imagen de electrones retrodispersados",en:"false-colour chemical composition map overlaid on a backscattered-electron image"};
-const P=[];
+const P=[["meb-6",BSE,"1,11 mm",{es:"cóndrulo porfídico de olivino con olivino zonado en una mesostasis de plagioclasa; a la derecha, plagioclasa + augita y kamacita",en:"porphyritic olivine chondrule with zoned olivine in a plagioclase mesostasis; on the right, plagioclase + augite and kamacite"}],
+["meb-3",BSE,"1,13 mm",{es:"cóndrulo porfídico de olivino y piroxeno subcálcico, con mesostasis de plagioclasa y augita; abajo a la izquierda, troilita",en:"porphyritic olivine and low-Ca pyroxene chondrule, with a plagioclase and augite mesostasis; lower left, troilite"}],
+["meb-4",BSE,"427 µm",{es:"detalle de cristales de olivino zonados (núcleo pobre en Fe y borde rico en Fe) en una mesostasis de plagioclasa y augita, con piroxeno subcálcico",en:"detail of zoned olivine crystals (Fe-poor core and Fe-rich rim) in a plagioclase and augite mesostasis, with low-Ca pyroxene"}],
+["meb-2",BSE,"731 µm",{es:"cóndrulo con cristales aciculares de olivino en una mesostasis de plagioclasa, rodeado de cóndrulos de piroxeno subcálcico y de troilita",en:"chondrule with acicular olivine crystals in a plagioclase mesostasis, surrounded by low-Ca pyroxene chondrules and troilite"}],
+["meb-5",BSE,"624 µm",{es:"grano metálico de kamacita y taenita, bordeado por goethita, junto a troilita",en:"metal grain of kamacite and taenite, rimmed by goethite, next to troilite"}],
+["meb-1",MAP,"1,5 mm",{es:"cóndrulo porfídico de olivino, con fenocristales de olivino en una mesostasis de plagioclasa y augita; en el borde, espinela, troilita y merrillita",en:"porphyritic olivine chondrule, with olivine phenocrysts in a plagioclase and augite mesostasis; at the rim, spinel, troilite and merrillite"}]];
 let L=new URLSearchParams(location.search).get("lang")==="en"?"en":"es",cur=0;
 const cap=(p)=>{const w=L==="en"?p[2].replace(",","."):p[2];return `<b>NWA 17761</b> · ${p[3][L]} · ${p[1][L]}${w?(L==="es"?" · anchura de la imagen ≈ ":" · image width ≈ ")+w:""}`};
 function render(){document.documentElement.lang=L;document.documentElement.dataset.lang=L;document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
