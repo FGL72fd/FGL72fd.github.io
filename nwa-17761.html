@@ -45,8 +45,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;paddin
 <main class="wrap">
   <h1>NWA 17761</h1>
   <p class="sub"><span lang="es">Condrita ordinaria L3 S2 W1</span><span lang="en">Ordinary chondrite L3 S2 W1</span></p>
-  <p class="intro"><span lang="es">Lámina delgada de la condrita NWA 17761 vista al microscopio de polarización.</span><span lang="en">Thin section of the chondrite NWA 17761 under the polarising microscope.</span></p>
-  <p class="note"><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+  <p class="intro"><span lang="es">Lámina delgada de la condrita NWA 17761 vista al microscopio de polarización, con luz transmitida. Pulsa una foto para verla a tamaño completo.</span><span lang="en">Thin section of the chondrite NWA 17761 under the polarising microscope, in transmitted light. Click a photo to see it full size.</span></p>
+  <p class="note"><span lang="es">Fotos: F. Gervilla.</span><span lang="en">Photos: F. Gervilla.</span></p>
   <div class="grid" id="grid"></div>
 </main>
 <footer><div class="wrap"><a id="back" href="index.html?ver=n17761#meteoritos" style="color:var(--gar);font-weight:600"><span lang="es">← Volver a NWA 17761</span><span lang="en">← Back to NWA 17761</span></a></div></footer>
@@ -54,9 +54,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;paddin
 <script>
 const D="fotos/meteoritos/nwa-17761/";
 const XN={es:"luz transmitida (polarizadores cruzados)",en:"transmitted light (crossed polarisers)"},PN={es:"luz transmitida (un solo polarizador)",en:"transmitted light (single polariser)"},RL={es:"luz reflejada",en:"reflected light"};
-const P=[];
+const P=[["3.2x-4","",XN,"3,8 mm",{es:"cóndrulo barrado de olivino con borde (centro-derecha) y cóndrulos porfídicos de olivino (abajo a la izquierda y arriba)",en:"rimmed barred olivine chondrule (centre right) and porphyritic olivine chondrules (lower left and top)"}],
+["3.2x-5","",XN,"3,8 mm",{es:"cóndrulo porfídico de olivino (centro) rodeado de otros cóndrulos porfídicos de olivino y piroxeno",en:"porphyritic olivine chondrule (centre) surrounded by other porphyritic olivine and pyroxene chondrules"}],
+["10x-12","",XN,"1,2 mm",{es:"cóndrulo porfídico de piroxeno con cristales prismáticos y borde de grano fino",en:"porphyritic pyroxene chondrule with prismatic crystals and a fine-grained rim"}],
+["10x-16","",XN,"1,2 mm",{es:"cóndrulo porfídico de olivino y piroxeno, con fenocristales de olivino de colores de interferencia vivos",en:"porphyritic olivine–pyroxene chondrule, with olivine phenocrysts showing bright interference colours"}],
+["10x-21","",XN,"1,2 mm",{es:"cóndrulos porfídicos de olivino y piroxeno (izquierda) y de piroxeno (derecha); abajo, un cóndrulo radial de piroxeno",en:"porphyritic olivine–pyroxene (left) and pyroxene (right) chondrules; below, a radial pyroxene chondrule"}],
+["10x-25","",XN,"1,2 mm",{es:"cóndrulo porfídico de olivino y piroxeno (centro-derecha), un pequeño cóndrulo de grano fino (abajo) y otro radial de piroxeno (arriba a la derecha)",en:"porphyritic olivine–pyroxene chondrule (centre right), a small fine-grained chondrule (bottom) and a radial pyroxene chondrule (upper right)"}]];
 let L=new URLSearchParams(location.search).get("lang")==="en"?"en":"es",cur=0;
-const cap=(p)=>{const w=L==="en"?p[3].replace(",","."):p[3],m=L==="en"?p[1].replace(",","."):p[1];return `<b>NWA 17761</b> · ${p[4]?p[4][L]:m} · ${p[2][L]}${p[5]?p[5][L]:""} · ${L==="es"?"anchura de la imagen ≈ ":"image width ≈ "}${w}`};
+const cap=(p)=>{const w=L==="en"?p[3].replace(",","."):p[3],m=L==="en"?p[1].replace(",","."):p[1];const t=p[4]?p[4][L]:m;return `<b>NWA 17761</b> · ${t?t+" · ":""}${p[2][L]}${p[5]?p[5][L]:""} · ${L==="es"?"anchura de la imagen ≈ ":"image width ≈ "}${w}`};
 function render(){document.documentElement.lang=L;document.documentElement.dataset.lang=L;document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
 document.getElementById("grid").innerHTML=P.map((p,i)=>`<figure><button data-i="${i}"><img loading="lazy" src="${D}min/${p[0]}.jpg" alt="NWA 17761, ${p[2][L]}"></button><figcaption>${cap(p)}</figcaption></figure>`).join("")}
 const lb=document.getElementById("lb");
