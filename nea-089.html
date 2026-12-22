@@ -45,8 +45,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;paddin
 <main class="wrap">
   <h1>NEA 089</h1>
   <p class="sub"><span lang="es">Acondrita lunar (brecha de fusión de anortosita troctolítica)</span><span lang="en">Lunar achondrite (troctolitic anorthosite melt breccia)</span></p>
-  <p class="intro"><span lang="es">Lámina delgada del meteorito lunar NEA 089 vista al microscopio de polarización.</span><span lang="en">Thin section of the lunar meteorite NEA 089 under the polarising microscope.</span></p>
-  <p class="note"><span lang="es">Próximamente.</span><span lang="en">Coming soon.</span></p>
+  <p class="intro"><span lang="es">Lámina delgada del meteorito lunar NEA 089 vista al microscopio de polarización, con luz transmitida y con luz reflejada. Pulsa una foto para verla a tamaño completo.</span><span lang="en">Thin section of the lunar meteorite NEA 089 under the polarising microscope, in transmitted light and in reflected light. Click a photo to see it full size.</span></p>
+  <p class="note"><span lang="es">Fotos: F. Gervilla.</span><span lang="en">Photos: F. Gervilla.</span></p>
   <div class="grid" id="grid"></div>
 </main>
 <footer><div class="wrap"><a id="back" href="index.html?ver=nea#meteoritos" style="color:var(--gar);font-weight:600"><span lang="es">← Volver a NEA 089</span><span lang="en">← Back to NEA 089</span></a></div></footer>
@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;paddin
 <script>
 const D="fotos/meteoritos/nea-089/";
 const XN={es:"luz transmitida (polarizadores cruzados)",en:"transmitted light (crossed polarisers)"},PN={es:"luz transmitida (un solo polarizador)",en:"transmitted light (single polariser)"},RL={es:"luz reflejada (un solo polarizador)",en:"reflected light (single polariser)"};
-const P=[];
+const P=[["50x-12","",RL,"240 µm"],["3.2x-1","",XN,"3,8 mm"],["3.2x-1b","",PN,"3,8 mm"],["3.2x-2","",PN,"3,8 mm"],["10x-5","",XN,"1,2 mm"],["10x-5b","",PN,"1,2 mm"],["10x-6","",XN,"1,2 mm"],["10x-8","",XN,"1,2 mm"],["20x-10","",RL,"0,6 mm"]];
 let L=new URLSearchParams(location.search).get("lang")==="en"?"en":"es",cur=0;
 const cap=(p)=>{const w=L==="en"?p[3].replace(",","."):p[3],m=L==="en"?p[1].replace(",","."):p[1];const t=p[4]?p[4][L]:m;return `<b>NEA 089</b> · ${t?t+" · ":""}${p[2][L]}${p[5]?p[5][L]:""} · ${L==="es"?"anchura de la imagen ≈ ":"image width ≈ "}${w}`};
 function render(){document.documentElement.lang=L;document.documentElement.dataset.lang=L;document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
